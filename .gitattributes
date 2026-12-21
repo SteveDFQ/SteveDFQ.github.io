@@ -1,2 +1,4 @@
 *.pmtiles binary
 *.jpg binary
+*.glb binary
+*.png binary

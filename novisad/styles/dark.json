@@ -1,0 +1,1389 @@
+{
+  "version": 8,
+  "name": "Novi Sad Night",
+  "metadata": {"author": "Stefan Nikolić", "license-data": "© MapTiler © OpenStreetMap contributors", "ns:languages": {"latin": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]], "cyrillic": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["get", "name"]]], " / "]]], "english": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:en"], ["get", "name:sr-Latn"], ["get", "name"]]], " / "]]]}, "ns:theme": "dark"},
+  "center": [19.845, 45.252],
+  "zoom": 12.6,
+  "bearing": 0,
+  "pitch": 0,
+  "light": {"anchor": "map", "position": [1.4, 210, 40], "intensity": 0.2, "color": "#dde3ee"},
+  "sources": {"planet": {"type": "vector", "url": "https://api.maptiler.com/tiles/v4/tiles.json"}, "terrain-shade": {"type": "raster-dem", "url": "https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json"}, "terrain": {"type": "raster-dem", "url": "https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json"}},
+  "glyphs": "https://api.maptiler.com/fonts/{fontstack}/{range}.pbf",
+  "sprite": "SPRITE_URL",
+  "layers": [
+    {
+      "id": "land",
+      "type": "background",
+      "paint": {
+        "background-color": "#1a1e25"
+      }
+    },
+    {
+      "id": "landcover-forest-low",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "forest",
+      "paint": {
+        "fill-color": "#1c2a22",
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.6, 8, 1]
+      },
+      "minzoom": 0,
+      "maxzoom": 9
+    },
+    {
+      "id": "landcover-scrub-low",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "scrub",
+      "paint": {
+        "fill-color": "#1e2923",
+        "fill-opacity": 0.6
+      },
+      "minzoom": 0,
+      "maxzoom": 9
+    },
+    {
+      "id": "landcover-farmland",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "farmland",
+      "paint": {
+        "fill-color": "#1c2124",
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0, 10, 1]
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "landcover-grass",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "grass",
+      "paint": {
+        "fill-color": "#1e2a24",
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.5, 11, 1]
+      },
+      "minzoom": 7,
+      "filter": ["!=", ["get", "class"], "golf_course"]
+    },
+    {
+      "id": "landcover-wood",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "wood",
+      "paint": {
+        "fill-color": "#1b2a22",
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.6, 11, 1]
+      },
+      "minzoom": 7
+    },
+    {
+      "id": "landcover-wetland",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "wetland",
+      "paint": {
+        "fill-color": "#1b2a2d"
+      },
+      "minzoom": 9
+    },
+    {
+      "id": "landcover-sand",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "sand",
+      "paint": {
+        "fill-color": "#2a2720"
+      },
+      "minzoom": 9
+    },
+    {
+      "id": "landcover-rock",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "rock",
+      "paint": {
+        "fill-color": "#24272b"
+      },
+      "minzoom": 9
+    },
+    {
+      "id": "landcover-ice",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "ice",
+      "paint": {
+        "fill-color": "#2b3138"
+      },
+      "minzoom": 3
+    },
+    {
+      "id": "landuse-residential",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "residential",
+      "paint": {
+        "fill-color": "#1f242c",
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.4, 11, 1, 15, 0.7]
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "landuse-commercial",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "commercial",
+      "paint": {
+        "fill-color": "#262329"
+      },
+      "minzoom": 11
+    },
+    {
+      "id": "landuse-industrial",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "industrial",
+      "paint": {
+        "fill-color": "#20242a"
+      },
+      "minzoom": 10
+    },
+    {
+      "id": "landuse-education",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "education",
+      "paint": {
+        "fill-color": "#25241f",
+        "fill-opacity": 0.8
+      },
+      "minzoom": 12
+    },
+    {
+      "id": "landuse-hospital",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "hospital",
+      "paint": {
+        "fill-color": "#2b2226"
+      },
+      "minzoom": 12
+    },
+    {
+      "id": "landuse-military",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "military",
+      "paint": {
+        "fill-color": "#23231f"
+      },
+      "minzoom": 11
+    },
+    {
+      "id": "landuse-cemetery",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "cemetery",
+      "paint": {
+        "fill-color": "#1f2822"
+      },
+      "minzoom": 11
+    },
+    {
+      "id": "landuse-construction",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "construction",
+      "paint": {
+        "fill-color": "#25241f"
+      },
+      "minzoom": 13
+    },
+    {
+      "id": "landuse-pitch",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "leisure",
+      "paint": {
+        "fill-color": "#22332a",
+        "fill-outline-color": "#263a2f"
+      },
+      "minzoom": 13,
+      "filter": ["match", ["get", "class"], ["pitch", "track", "playground"], true, false]
+    },
+    {
+      "id": "landuse-stadium",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "leisure",
+      "paint": {
+        "fill-color": "#263a2f"
+      },
+      "minzoom": 12,
+      "filter": ["==", ["get", "class"], "stadium"]
+    },
+    {
+      "id": "protected-fill",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "protected_area",
+      "paint": {
+        "fill-color": "#3f5e48",
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.1, 12, 0.06]
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "protected-outline",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "protected_area",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#3f5e48",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.6, 14, 1.6],
+        "line-dasharray": [3, 2],
+        "line-opacity": 0.7
+      },
+      "minzoom": 7
+    },
+    {
+      "id": "hillshade",
+      "type": "hillshade",
+      "source": "terrain-shade",
+      "maxzoom": 16,
+      "paint": {
+        "hillshade-shadow-color": "#000000",
+        "hillshade-highlight-color": "#5a6472",
+        "hillshade-accent-color": "#0d1014",
+        "hillshade-illumination-direction": 320,
+        "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 5, 0.35, 9, 0.32, 11, 0.2, 13, 0.07, 15, 0]
+      }
+    },
+    {
+      "id": "waterway-river",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "waterway",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#17374c",
+        "line-width": ["interpolate", ["exponential", 1.4], ["zoom"], 5, 0.5, 9, 1.4, 12, 2, 15, 4, 18, 10]
+      },
+      "minzoom": 5,
+      "filter": ["match", ["get", "class"], ["river", "canal"], true, false]
+    },
+    {
+      "id": "waterway-stream",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "waterway",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#17374c",
+        "line-width": ["interpolate", ["exponential", 1.4], ["zoom"], 12, 0.5, 15, 1.4, 18, 4]
+      },
+      "minzoom": 12,
+      "filter": ["all", ["match", ["get", "class"], ["stream", "drain", "ditch"], true, false], ["!=", ["get", "intermittent"], true]]
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#0f2636"
+      },
+      "filter": ["!=", ["get", "intermittent"], true]
+    },
+    {
+      "id": "water-intermittent",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#0f2636",
+        "fill-opacity": 0.5
+      },
+      "minzoom": 9,
+      "filter": ["==", ["get", "intermittent"], true]
+    },
+    {
+      "id": "pier",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "pier",
+      "paint": {
+        "fill-color": "#1a1e25"
+      },
+      "minzoom": 13,
+      "filter": ["==", ["geometry-type"], "Polygon"]
+    },
+    {
+      "id": "aviation-area",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "aviation",
+      "paint": {
+        "fill-color": "#272c34"
+      },
+      "minzoom": 11,
+      "filter": ["==", ["geometry-type"], "Polygon"]
+    },
+    {
+      "id": "aviation-line",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "aviation_line",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#272c34",
+        "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 10, 1, 14, 12, 18, 60]
+      },
+      "minzoom": 10
+    },
+    {
+      "id": "building",
+      "type": "fill",
+      "source": "planet",
+      "source-layer": "building",
+      "paint": {
+        "fill-color": "#262b34",
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 13, 0, 13.6, 0.9],
+        "fill-outline-color": "#30363f"
+      },
+      "minzoom": 13,
+      "filter": ["!=", ["get", "underground"], true]
+    },
+    {
+      "id": "tunnel-case",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "road",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round",
+        "line-sort-key": ["match", ["get", "class"], "motorway", 7, "trunk", 6, "primary", 5, "secondary", 4, "tertiary", 3, "minor", 2, "service", 1, 0]
+      },
+      "paint": {
+        "line-color": ["match", ["get", "class"], "motorway", "#14171c", "trunk", "#14171c", "primary", "#14171c", "secondary", "#14171c", "tertiary", "#15181d", "minor", "#15181d", "service", "#171a20", "#15181d"],
+        "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 5, ["match", ["get", "class"], "motorway", 0.8, "trunk", 0, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 6, ["match", ["get", "class"], "motorway", 1.33, "trunk", 0.8, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 7, ["match", ["get", "class"], "motorway", 1.87, "trunk", 1.4, "primary", 0.8, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 8, ["match", ["get", "class"], "motorway", 2.4, "trunk", 2.0, "primary", 1.35, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 9, ["match", ["get", "class"], "motorway", 3.07, "trunk", 2.6, "primary", 1.83, "secondary", 1.13, "tertiary", 0, "minor", 0, "service", 0, 0], 10, ["match", ["get", "class"], "motorway", 3.73, "trunk", 3.2, "primary", 2.52, "secondary", 1.82, "tertiary", 1.17, "minor", 0, "service", 0, 0], 11, ["match", ["get", "class"], "motorway", 4.4, "trunk", 3.8, "primary", 3.2, "secondary", 2.5, "tertiary", 1.85, "minor", 0, "service", 0, 0], 12, ["match", ["get", "class"], "motorway", 5.9, "trunk", 5.1, "primary", 4.5, "secondary", 3.75, "tertiary", 2.6, "minor", 1.12, "service", 0, 0], 13, ["match", ["get", "class"], "motorway", 7.4, "trunk", 6.4, "primary", 5.8, "secondary", 5.0, "tertiary", 4.2, "minor", 2.04, "service", 0, 0], 14, ["match", ["get", "class"], "motorway", 10.7, "trunk", 9.45, "primary", 8.65, "secondary", 7.75, "tertiary", 6.85, "minor", 4.12, "service", 1.52, 0], 15, ["match", ["get", "class"], "motorway", 14.0, "trunk", 12.5, "primary", 11.5, "secondary", 10.5, "tertiary", 9.5, "minor", 6.2, "service", 3.2, 0], 16, ["match", ["get", "class"], "motorway", 22.33, "trunk", 20.0, "primary", 18.67, "secondary", 17.0, "tertiary", 15.33, "minor", 10.73, "service", 5.73, 0], 18, ["match", ["get", "class"], "motorway", 39, "trunk", 35, "primary", 33, "secondary", 30, "tertiary", 27, "minor", 19.8, "service", 10.8, 0]],
+        "line-dasharray": [2, 1.2],
+        "line-opacity": 0.7
+      },
+      "minzoom": 11,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["==", ["get", "brunnel"], "tunnel"]]
+    },
+    {
+      "id": "tunnel-fill",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "road",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": ["match", ["get", "class"], "motorway", 7, "trunk", 6, "primary", 5, "secondary", 4, "tertiary", 3, "minor", 2, "service", 1, 0]
+      },
+      "paint": {
+        "line-color": ["match", ["get", "class"], "motorway", "#c98a5c", "trunk", "#a8794f", "primary", "#80674a", "secondary", "#544c42", "tertiary", "#3d434d", "minor", "#333942", "service", "#2b3038", "#333942"],
+        "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 5, ["match", ["get", "class"], "motorway", 0.8, "trunk", 0, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 6, ["match", ["get", "class"], "motorway", 1.13, "trunk", 0.6, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 7, ["match", ["get", "class"], "motorway", 1.47, "trunk", 1.0, "primary", 0.4, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 8, ["match", ["get", "class"], "motorway", 1.8, "trunk", 1.4, "primary", 0.75, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 9, ["match", ["get", "class"], "motorway", 2.33, "trunk", 1.87, "primary", 1.1, "secondary", 0.4, "tertiary", 0, "minor", 0, "service", 0, 0], 10, ["match", ["get", "class"], "motorway", 2.87, "trunk", 2.33, "primary", 1.65, "secondary", 0.95, "tertiary", 0.3, "minor", 0, "service", 0, 0], 11, ["match", ["get", "class"], "motorway", 3.4, "trunk", 2.8, "primary", 2.2, "secondary", 1.5, "tertiary", 0.85, "minor", 0, "service", 0, 0], 12, ["match", ["get", "class"], "motorway", 4.7, "trunk", 3.9, "primary", 3.3, "secondary", 2.55, "tertiary", 1.4, "minor", 0.4, "service", 0, 0], 13, ["match", ["get", "class"], "motorway", 6.0, "trunk", 5.0, "primary", 4.4, "secondary", 3.6, "tertiary", 2.8, "minor", 1.2, "service", 0, 0], 14, ["match", ["get", "class"], "motorway", 9.0, "trunk", 7.75, "primary", 6.95, "secondary", 6.05, "tertiary", 5.15, "minor", 3.1, "service", 0.5, 0], 15, ["match", ["get", "class"], "motorway", 12.0, "trunk", 10.5, "primary", 9.5, "secondary", 8.5, "tertiary", 7.5, "minor", 5.0, "service", 2.0, 0], 16, ["match", ["get", "class"], "motorway", 20.0, "trunk", 17.67, "primary", 16.33, "secondary", 14.67, "tertiary", 13.0, "minor", 9.33, "service", 4.33, 0], 18, ["match", ["get", "class"], "motorway", 36, "trunk", 32, "primary", 30, "secondary", 27, "tertiary", 24, "minor", 18, "service", 9, 0]],
+        "line-opacity": 0.45
+      },
+      "minzoom": 11,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["==", ["get", "brunnel"], "tunnel"]]
+    },
+    {
+      "id": "path",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "pathway",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#4c4a45",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 14, 0.7, 16, 1.4, 18, 3],
+        "line-dasharray": ["match", ["get", "class"], "steps", ["literal", [0.6, 0.5]], ["literal", [2.2, 1.4]]]
+      },
+      "minzoom": 14,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["match", ["get", "class"], ["platform", "corridor"], false, true]]
+    },
+    {
+      "id": "pedestrian-street",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "pedestrian",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#2a2f37",
+        "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 13, 1.5, 15, 5, 18, 16]
+      },
+      "minzoom": 13,
+      "filter": ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false]
+    },
+    {
+      "id": "road-construction",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "road",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#15181d",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1, 16, 5],
+        "line-dasharray": [1.5, 1.5],
+        "line-opacity": 0.6
+      },
+      "minzoom": 12,
+      "filter": ["==", ["get", "construction"], true]
+    },
+    {
+      "id": "road-case",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "road",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": ["match", ["get", "class"], "motorway", 7, "trunk", 6, "primary", 5, "secondary", 4, "tertiary", 3, "minor", 2, "service", 1, 0]
+      },
+      "paint": {
+        "line-color": ["match", ["get", "class"], "motorway", "#14171c", "trunk", "#14171c", "primary", "#14171c", "secondary", "#14171c", "tertiary", "#15181d", "minor", "#15181d", "service", "#171a20", "#15181d"],
+        "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 5, ["match", ["get", "class"], "motorway", 0.8, "trunk", 0, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 6, ["match", ["get", "class"], "motorway", 1.33, "trunk", 0.8, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 7, ["match", ["get", "class"], "motorway", 1.87, "trunk", 1.4, "primary", 0.8, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 8, ["match", ["get", "class"], "motorway", 2.4, "trunk", 2.0, "primary", 1.35, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 9, ["match", ["get", "class"], "motorway", 3.07, "trunk", 2.6, "primary", 1.83, "secondary", 1.13, "tertiary", 0, "minor", 0, "service", 0, 0], 10, ["match", ["get", "class"], "motorway", 3.73, "trunk", 3.2, "primary", 2.52, "secondary", 1.82, "tertiary", 1.17, "minor", 0, "service", 0, 0], 11, ["match", ["get", "class"], "motorway", 4.4, "trunk", 3.8, "primary", 3.2, "secondary", 2.5, "tertiary", 1.85, "minor", 0, "service", 0, 0], 12, ["match", ["get", "class"], "motorway", 5.9, "trunk", 5.1, "primary", 4.5, "secondary", 3.75, "tertiary", 2.6, "minor", 1.12, "service", 0, 0], 13, ["match", ["get", "class"], "motorway", 7.4, "trunk", 6.4, "primary", 5.8, "secondary", 5.0, "tertiary", 4.2, "minor", 2.04, "service", 0, 0], 14, ["match", ["get", "class"], "motorway", 10.7, "trunk", 9.45, "primary", 8.65, "secondary", 7.75, "tertiary", 6.85, "minor", 4.12, "service", 1.52, 0], 15, ["match", ["get", "class"], "motorway", 14.0, "trunk", 12.5, "primary", 11.5, "secondary", 10.5, "tertiary", 9.5, "minor", 6.2, "service", 3.2, 0], 16, ["match", ["get", "class"], "motorway", 22.33, "trunk", 20.0, "primary", 18.67, "secondary", 17.0, "tertiary", 15.33, "minor", 10.73, "service", 5.73, 0], 18, ["match", ["get", "class"], "motorway", 39, "trunk", 35, "primary", 33, "secondary", 30, "tertiary", 27, "minor", 19.8, "service", 10.8, 0]],
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0, 8, 0.8, 11, 1]
+      },
+      "minzoom": 5,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["!", ["in", ["get", "brunnel"], ["literal", ["bridge", "tunnel"]]]], ["in", ["get", "class"], ["literal", ["motorway", "trunk", "primary", "secondary", "tertiary", "minor", "service"]]]]
+    },
+    {
+      "id": "road-fill",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "road",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": ["match", ["get", "class"], "motorway", 7, "trunk", 6, "primary", 5, "secondary", 4, "tertiary", 3, "minor", 2, "service", 1, 0]
+      },
+      "paint": {
+        "line-color": ["match", ["get", "class"], "motorway", "#c98a5c", "trunk", "#a8794f", "primary", "#80674a", "secondary", "#544c42", "tertiary", "#3d434d", "minor", "#333942", "service", "#2b3038", "#333942"],
+        "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 5, ["match", ["get", "class"], "motorway", 0.8, "trunk", 0, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 6, ["match", ["get", "class"], "motorway", 1.13, "trunk", 0.6, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 7, ["match", ["get", "class"], "motorway", 1.47, "trunk", 1.0, "primary", 0.4, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 8, ["match", ["get", "class"], "motorway", 1.8, "trunk", 1.4, "primary", 0.75, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 9, ["match", ["get", "class"], "motorway", 2.33, "trunk", 1.87, "primary", 1.1, "secondary", 0.4, "tertiary", 0, "minor", 0, "service", 0, 0], 10, ["match", ["get", "class"], "motorway", 2.87, "trunk", 2.33, "primary", 1.65, "secondary", 0.95, "tertiary", 0.3, "minor", 0, "service", 0, 0], 11, ["match", ["get", "class"], "motorway", 3.4, "trunk", 2.8, "primary", 2.2, "secondary", 1.5, "tertiary", 0.85, "minor", 0, "service", 0, 0], 12, ["match", ["get", "class"], "motorway", 4.7, "trunk", 3.9, "primary", 3.3, "secondary", 2.55, "tertiary", 1.4, "minor", 0.4, "service", 0, 0], 13, ["match", ["get", "class"], "motorway", 6.0, "trunk", 5.0, "primary", 4.4, "secondary", 3.6, "tertiary", 2.8, "minor", 1.2, "service", 0, 0], 14, ["match", ["get", "class"], "motorway", 9.0, "trunk", 7.75, "primary", 6.95, "secondary", 6.05, "tertiary", 5.15, "minor", 3.1, "service", 0.5, 0], 15, ["match", ["get", "class"], "motorway", 12.0, "trunk", 10.5, "primary", 9.5, "secondary", 8.5, "tertiary", 7.5, "minor", 5.0, "service", 2.0, 0], 16, ["match", ["get", "class"], "motorway", 20.0, "trunk", 17.67, "primary", 16.33, "secondary", 14.67, "tertiary", 13.0, "minor", 9.33, "service", 4.33, 0], 18, ["match", ["get", "class"], "motorway", 36, "trunk", 32, "primary", 30, "secondary", 27, "tertiary", 24, "minor", 18, "service", 9, 0]]
+      },
+      "minzoom": 5,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["!", ["in", ["get", "brunnel"], ["literal", ["bridge", "tunnel"]]]], ["in", ["get", "class"], ["literal", ["motorway", "trunk", "primary", "secondary", "tertiary", "minor", "service"]]]]
+    },
+    {
+      "id": "rail",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "railway",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#4b515b",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 12, 1.2, 15, 2.6, 18, 5]
+      },
+      "minzoom": 8,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["==", ["get", "class"], "rail"], ["!=", ["get", "brunnel"], "tunnel"], ["!", ["has", "service"]]]
+    },
+    {
+      "id": "rail-dash",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "railway",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#1a1e25",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 15, 1.5, 18, 3.2],
+        "line-dasharray": [4, 4]
+      },
+      "minzoom": 12,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["==", ["get", "class"], "rail"], ["!=", ["get", "brunnel"], "tunnel"], ["!", ["has", "service"]]]
+    },
+    {
+      "id": "rail-siding",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "railway",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#4b515b",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 1.6],
+        "line-opacity": 0.7
+      },
+      "minzoom": 13,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["==", ["get", "class"], "rail"], ["has", "service"]]
+    },
+    {
+      "id": "ferry",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "ferry",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#2f5a74",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.8, 14, 1.6],
+        "line-dasharray": [3, 2.5]
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "bridge-case",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "road",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round",
+        "line-sort-key": ["match", ["get", "class"], "motorway", 7, "trunk", 6, "primary", 5, "secondary", 4, "tertiary", 3, "minor", 2, "service", 1, 0]
+      },
+      "paint": {
+        "line-color": ["match", ["get", "class"], "motorway", "#14171c", "trunk", "#14171c", "primary", "#14171c", "secondary", "#14171c", "tertiary", "#15181d", "minor", "#15181d", "service", "#171a20", "#15181d"],
+        "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 5, ["match", ["get", "class"], "motorway", 0.8, "trunk", 0, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 6, ["match", ["get", "class"], "motorway", 1.33, "trunk", 0.8, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 7, ["match", ["get", "class"], "motorway", 1.87, "trunk", 1.4, "primary", 0.8, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 8, ["match", ["get", "class"], "motorway", 2.4, "trunk", 2.0, "primary", 1.35, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 9, ["match", ["get", "class"], "motorway", 3.07, "trunk", 2.6, "primary", 1.83, "secondary", 1.13, "tertiary", 0, "minor", 0, "service", 0, 0], 10, ["match", ["get", "class"], "motorway", 3.73, "trunk", 3.2, "primary", 2.52, "secondary", 1.82, "tertiary", 1.17, "minor", 0, "service", 0, 0], 11, ["match", ["get", "class"], "motorway", 4.4, "trunk", 3.8, "primary", 3.2, "secondary", 2.5, "tertiary", 1.85, "minor", 0, "service", 0, 0], 12, ["match", ["get", "class"], "motorway", 5.9, "trunk", 5.1, "primary", 4.5, "secondary", 3.75, "tertiary", 2.6, "minor", 1.12, "service", 0, 0], 13, ["match", ["get", "class"], "motorway", 7.4, "trunk", 6.4, "primary", 5.8, "secondary", 5.0, "tertiary", 4.2, "minor", 2.04, "service", 0, 0], 14, ["match", ["get", "class"], "motorway", 10.7, "trunk", 9.45, "primary", 8.65, "secondary", 7.75, "tertiary", 6.85, "minor", 4.12, "service", 1.52, 0], 15, ["match", ["get", "class"], "motorway", 14.0, "trunk", 12.5, "primary", 11.5, "secondary", 10.5, "tertiary", 9.5, "minor", 6.2, "service", 3.2, 0], 16, ["match", ["get", "class"], "motorway", 22.33, "trunk", 20.0, "primary", 18.67, "secondary", 17.0, "tertiary", 15.33, "minor", 10.73, "service", 5.73, 0], 18, ["match", ["get", "class"], "motorway", 39, "trunk", 35, "primary", 33, "secondary", 30, "tertiary", 27, "minor", 19.8, "service", 10.8, 0]]
+      },
+      "minzoom": 12,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["==", ["get", "brunnel"], "bridge"]]
+    },
+    {
+      "id": "bridge-fill",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "road",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "line-sort-key": ["match", ["get", "class"], "motorway", 7, "trunk", 6, "primary", 5, "secondary", 4, "tertiary", 3, "minor", 2, "service", 1, 0]
+      },
+      "paint": {
+        "line-color": ["match", ["get", "class"], "motorway", "#c98a5c", "trunk", "#a8794f", "primary", "#80674a", "secondary", "#544c42", "tertiary", "#3d434d", "minor", "#333942", "service", "#2b3038", "#333942"],
+        "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 5, ["match", ["get", "class"], "motorway", 0.8, "trunk", 0, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 6, ["match", ["get", "class"], "motorway", 1.13, "trunk", 0.6, "primary", 0, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 7, ["match", ["get", "class"], "motorway", 1.47, "trunk", 1.0, "primary", 0.4, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 8, ["match", ["get", "class"], "motorway", 1.8, "trunk", 1.4, "primary", 0.75, "secondary", 0, "tertiary", 0, "minor", 0, "service", 0, 0], 9, ["match", ["get", "class"], "motorway", 2.33, "trunk", 1.87, "primary", 1.1, "secondary", 0.4, "tertiary", 0, "minor", 0, "service", 0, 0], 10, ["match", ["get", "class"], "motorway", 2.87, "trunk", 2.33, "primary", 1.65, "secondary", 0.95, "tertiary", 0.3, "minor", 0, "service", 0, 0], 11, ["match", ["get", "class"], "motorway", 3.4, "trunk", 2.8, "primary", 2.2, "secondary", 1.5, "tertiary", 0.85, "minor", 0, "service", 0, 0], 12, ["match", ["get", "class"], "motorway", 4.7, "trunk", 3.9, "primary", 3.3, "secondary", 2.55, "tertiary", 1.4, "minor", 0.4, "service", 0, 0], 13, ["match", ["get", "class"], "motorway", 6.0, "trunk", 5.0, "primary", 4.4, "secondary", 3.6, "tertiary", 2.8, "minor", 1.2, "service", 0, 0], 14, ["match", ["get", "class"], "motorway", 9.0, "trunk", 7.75, "primary", 6.95, "secondary", 6.05, "tertiary", 5.15, "minor", 3.1, "service", 0.5, 0], 15, ["match", ["get", "class"], "motorway", 12.0, "trunk", 10.5, "primary", 9.5, "secondary", 8.5, "tertiary", 7.5, "minor", 5.0, "service", 2.0, 0], 16, ["match", ["get", "class"], "motorway", 20.0, "trunk", 17.67, "primary", 16.33, "secondary", 14.67, "tertiary", 13.0, "minor", 9.33, "service", 4.33, 0], 18, ["match", ["get", "class"], "motorway", 36, "trunk", 32, "primary", 30, "secondary", 27, "tertiary", 24, "minor", 18, "service", 9, 0]]
+      },
+      "minzoom": 12,
+      "filter": ["all", ["!=", ["get", "construction"], true], ["==", ["get", "brunnel"], "bridge"]]
+    },
+    {
+      "id": "oneway",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "road",
+      "minzoom": 16,
+      "filter": ["==", ["get", "oneway"], true],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 140,
+        "icon-image": "oneway",
+        "icon-rotation-alignment": "map",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 16, 0.7, 18, 1]
+      },
+      "paint": {
+        "icon-opacity": 0.8
+      }
+    },
+    {
+      "id": "border-sub",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "sub_border",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#4f4659",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 10, 1.4],
+        "line-dasharray": [3, 2]
+      },
+      "minzoom": 5,
+      "filter": ["all", ["<=", ["get", "admin_level"], 40], ["!=", ["get", "maritime"], true]]
+    },
+    {
+      "id": "border-halo",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "country_border",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#241f2a",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 8, 6, 12, 9],
+        "line-opacity": 0.55
+      },
+      "minzoom": 3,
+      "filter": ["!=", ["get", "maritime"], true]
+    },
+    {
+      "id": "border-country",
+      "type": "line",
+      "source": "planet",
+      "source-layer": "country_border",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#7d6b8e",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 6, 1.4, 12, 2.4]
+      },
+      "minzoom": 2,
+      "filter": ["!=", ["get", "maritime"], true]
+    },
+    {
+      "id": "building-3d",
+      "type": "fill-extrusion",
+      "source": "planet",
+      "source-layer": "building",
+      "minzoom": 13,
+      "filter": ["!=", ["get", "underground"], true],
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "fill-extrusion-color": ["interpolate", ["linear"], ["coalesce", ["get", "height"], 6], 0, "#2a303a", 15, "#333b48", 30, "#404a5b", 60, "#505d72"],
+        "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14, ["coalesce", ["get", "height"], 6]],
+        "fill-extrusion-base": ["interpolate", ["linear"], ["zoom"], 13, 0, 14, ["coalesce", ["get", "height_min"], 0]],
+        "fill-extrusion-opacity": 0.95,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "id": "house-number",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "building_number",
+      "layout": {
+        "text-field": ["get", "number"],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": 10,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "#6b675e",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": null},
+      "minzoom": 17
+    },
+    {
+      "id": "street-path",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "pathway_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 16, 10.5, 18, 12.5],
+        "text-max-width": 8,
+        "symbol-placement": "line",
+        "text-max-angle": 30
+      },
+      "paint": {
+        "text-color": "#8d8779",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 16
+    },
+    {
+      "id": "street-minor",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "road_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 9.5, 14, 11, 16, 13, 18, 15],
+        "text-max-width": 8,
+        "symbol-placement": "line",
+        "text-max-angle": 32,
+        "symbol-spacing": 300
+      },
+      "paint": {
+        "text-color": "#a9a294",
+        "text-halo-color": "#1a1e25",
+        "text-halo-width": 1.6,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 14,
+      "filter": ["match", ["get", "class"], ["minor", "service"], true, false]
+    },
+    {
+      "id": "street-pedestrian",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "pedestrian_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 9.5, 14, 11, 16, 13, 18, 15],
+        "text-max-width": 8,
+        "symbol-placement": "line",
+        "text-max-angle": 32
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#1a1e25",
+        "text-halo-width": 1.6,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 14,
+      "filter": ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false]
+    },
+    {
+      "id": "street-major",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "road_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 10, 14, 12, 16, 14, 18, 16],
+        "text-max-width": 8,
+        "symbol-placement": "line",
+        "text-max-angle": 32,
+        "symbol-spacing": 350,
+        "symbol-sort-key": ["match", ["get", "class"], "trunk", 1, "primary", 2, "secondary", 3, 4]
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#1a1e25",
+        "text-halo-width": 1.8,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 12,
+      "filter": ["match", ["get", "class"], ["tertiary", "secondary", "primary", "trunk"], true, false]
+    },
+    {
+      "id": "stream-label",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "water_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Serif Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10, 17, 13],
+        "text-max-width": 8,
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.05,
+        "symbol-spacing": 400
+      },
+      "paint": {
+        "text-color": "#6fa7c6",
+        "text-halo-color": "#0f2636",
+        "text-halo-width": 1,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 13,
+      "filter": ["match", ["get", "class"], ["stream", "drain", "canal", "ditch"], true, false]
+    },
+    {
+      "id": "water-label-river",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "water_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Serif Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 9, 11, 12, 14, 15, 18],
+        "text-max-width": 8,
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.12,
+        "symbol-spacing": 500,
+        "text-max-angle": 40
+      },
+      "paint": {
+        "text-color": "#6fa7c6",
+        "text-halo-color": "#0f2636",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 9,
+      "filter": ["==", ["get", "class"], "river"]
+    },
+    {
+      "id": "water-label-lake",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "water_centroid",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Serif Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10, 9, 13, 14, 16],
+        "text-max-width": 8,
+        "text-letter-spacing": 0.05,
+        "symbol-sort-key": ["get", "rank"]
+      },
+      "paint": {
+        "text-color": "#6fa7c6",
+        "text-halo-color": "#0f2636",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 5,
+      "filter": ["match", ["get", "class"], ["lake", "reservoir", "sea", "ocean", "bay", "strait"], true, false]
+    },
+    {
+      "id": "protected-label",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "protected_area_major_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 7, 10.5, 12, 13],
+        "text-max-width": 8,
+        "text-letter-spacing": 0.03
+      },
+      "paint": {
+        "text-color": "#7fa58a",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 7
+    },
+    {
+      "id": "park-label",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "protected_area_minor_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10.5, 17, 13],
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "#7fa58a",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 13
+    },
+    {
+      "id": "shield-motorway",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "road_label",
+      "layout": {
+        "text-field": ["get", "ref"],
+        "text-font": ["PT Sans Bold"],
+        "text-size": 11,
+        "text-max-width": 8,
+        "icon-image": "shield-motorway",
+        "icon-text-fit": "both",
+        "symbol-placement": ["step", ["zoom"], "point", 10, "line"],
+        "symbol-spacing": 400,
+        "icon-padding": ["interpolate", ["linear"], ["zoom"], 7, 26, 10, 6],
+        "icon-rotation-alignment": "viewport",
+        "text-rotation-alignment": "viewport"
+      },
+      "paint": {
+        "text-color": "#ffffff",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 0,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": null},
+      "minzoom": 7,
+      "filter": ["all", ["has", "ref"], ["==", ["get", "class"], "motorway"], ["<=", ["get", "ref_length"], 5]]
+    },
+    {
+      "id": "shield-road",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "road_label",
+      "layout": {
+        "text-field": ["get", "ref"],
+        "text-font": ["PT Sans Regular"],
+        "text-size": 10.5,
+        "text-max-width": 8,
+        "icon-image": "shield-road",
+        "icon-text-fit": "both",
+        "symbol-placement": ["step", ["zoom"], "point", 10, "line"],
+        "symbol-spacing": 450,
+        "icon-padding": ["interpolate", ["linear"], ["zoom"], 9, 26, 12, 6],
+        "icon-rotation-alignment": "viewport",
+        "text-rotation-alignment": "viewport"
+      },
+      "paint": {
+        "text-color": "#d8d2c6",
+        "text-halo-color": "#d8d2c6",
+        "text-halo-width": 0,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": null},
+      "minzoom": 9,
+      "filter": ["all", ["has", "ref"], ["match", ["get", "class"], ["trunk", "primary", "secondary"], true, false], ["<=", ["get", "ref_length"], 5]]
+    },
+    {
+      "id": "poi-food",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_food",
+      "minzoom": 16,
+      "filter": ["!=", ["get", "access"], "no"],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["cafe", "ice_cream"], "cafe", ["bar", "pub", "biergarten"], "bar", ["restaurant", "food_court", "canteen", "fast_food"], "restaurant", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 90,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 16.6, 1]
+      }
+    },
+    {
+      "id": "poi-shopping",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_shopping",
+      "minzoom": 15,
+      "filter": ["all", ["!=", ["get", "access"], "no"], ["all", ["==", ["get", "class"], "malls"], ["any", ["==", ["get", "subclass"], "department_store"], [">=", ["zoom"], 16]], ["!=", ["get", "subclass"], "kiosk"], ["!", ["in", "kiosk", ["downcase", ["to-string", ["get", "name"]]]]], ["!", ["in", "киоск", ["downcase", ["to-string", ["get", "name"]]]]]]],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["malls", "mixture", "books", "clothes"], "shop", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 80,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 15.6, 1]
+      }
+    },
+    {
+      "id": "poi-lodging",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_accommodation",
+      "minzoom": 15.5,
+      "filter": ["all", ["!=", ["get", "access"], "no"], ["match", ["get", "class"], ["hotel", "hostel"], true, false]],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["hotel", "hostel", "guest_house", "motel", "apartment"], "hotel", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 70,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 16.1, 1]
+      }
+    },
+    {
+      "id": "poi-bus",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_station",
+      "minzoom": 16,
+      "filter": ["all", ["!=", ["get", "access"], "no"], ["==", ["get", "class"], "bus"]],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["bus"], "bus", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 60,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 17, 1]
+      }
+    },
+    {
+      "id": "poi-health",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_healthcare",
+      "minzoom": 14,
+      "filter": ["all", ["!=", ["get", "access"], "no"], ["any", ["==", ["get", "class"], "hospital"], ["all", [">=", ["zoom"], 16], ["match", ["get", "class"], ["pharmacy", "clinic"], true, false]]]],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["hospital", "clinic"], "hospital", ["pharmacy"], "pharmacy", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 50,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 14.6, 1]
+      }
+    },
+    {
+      "id": "poi-education",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_education",
+      "minzoom": 14,
+      "filter": ["all", ["!=", ["get", "access"], "no"], ["any", ["==", ["get", "class"], "university"], ["all", [">=", ["zoom"], 15], ["match", ["get", "class"], ["college", "school"], true, false]]]],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["university", "college", "research_institute"], "university", ["school", "kindergarten"], "school", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 40,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 14.6, 1]
+      }
+    },
+    {
+      "id": "poi-tourism",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_tourism",
+      "minzoom": 14,
+      "filter": ["all", ["!=", ["get", "access"], "no"], ["any", ["match", ["get", "class"], ["castle", "church", "attraction", "viewpoint", "zoo", "city_gate"], true, false], ["all", [">=", ["zoom"], 16.5], ["match", ["get", "class"], ["memorial", "ruins", "manor", "tower"], true, false]]]],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["castle", "city_gate", "ruins", "manor"], "castle", ["church"], "worship", ["memorial", "tomb"], "monument", ["viewpoint", "tower", "observatory"], "viewpoint", ["attraction", "zoo", "theme_park", "aquarium"], "attraction", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 20,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 14.6, 1]
+      }
+    },
+    {
+      "id": "poi-culture",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_culture",
+      "minzoom": 13.5,
+      "filter": ["all", ["!=", ["get", "access"], "no"], ["any", ["match", ["get", "class"], ["museum", "theatre", "monastery", "gallery"], true, false], ["all", [">=", ["zoom"], 15], ["match", ["get", "class"], ["place_of_worship", "cinema", "library", "monument", "arts_centre"], true, false]]]],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["museum", "gallery", "exhibition_centre"], "museum", ["theatre", "cinema", "arts_centre"], "theatre", ["library"], "library", ["place_of_worship", "monastery"], "worship", ["monument", "artwork"], "monument", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 10,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 14.1, 1]
+      }
+    },
+    {
+      "id": "poi-rail",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "poi_station",
+      "minzoom": 12,
+      "filter": ["all", ["!=", ["get", "access"], "no"], ["==", ["get", "class"], "railway"]],
+      "metadata": {"ns:label": "poi", "ns:group": "poi"},
+      "layout": {
+        "icon-image": ["match", ["get", "class"], ["railway"], "rail", "dot"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.7, 15, 0.85, 17, 1.05],
+        "icon-padding": 3,
+        "symbol-sort-key": 5,
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 17, 13],
+        "text-anchor": "top",
+        "text-offset": [0, 0.85],
+        "text-optional": true,
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-opacity": ["step", ["zoom"], 0, 12.6, 1]
+      }
+    },
+    {
+      "id": "island",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "island_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 10, 15, 13],
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "#8d8779",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.3,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 12
+    },
+    {
+      "id": "place-neighbourhood",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "place_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10.5, 16, 13],
+        "text-max-width": 8,
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.12,
+        "symbol-sort-key": ["get", "rank"]
+      },
+      "paint": {
+        "text-color": "#8d8779",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 13,
+      "maxzoom": 17,
+      "filter": ["match", ["get", "class"], ["neighbourhood", "quarter"], true, false]
+    },
+    {
+      "id": "place-suburb",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "place_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Narrow Bold"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 10.5, 15, 14],
+        "text-max-width": 8,
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.14,
+        "symbol-sort-key": ["get", "rank"]
+      },
+      "paint": {
+        "text-color": "#8d8779",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.6,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 11,
+      "maxzoom": 16,
+      "filter": ["==", ["get", "class"], "suburb"]
+    },
+    {
+      "id": "place-village",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "place_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 14, 14],
+        "text-max-width": 8,
+        "symbol-sort-key": ["get", "rank"]
+      },
+      "paint": {
+        "text-color": "#c4bcad",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 10,
+      "filter": ["match", ["get", "class"], ["village", "hamlet", "isolated_dwelling"], ["case", ["==", ["get", "class"], "village"], true, [">=", ["zoom"], 13]], false]
+    },
+    {
+      "id": "place-town",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "town_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 7, 10.5, 10, 13, 14, 17],
+        "text-max-width": 8,
+        "symbol-sort-key": ["get", "rank"],
+        "text-padding": 6
+      },
+      "paint": {
+        "text-color": "#e6e0d3",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.5,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 7,
+      "maxzoom": 16,
+      "filter": ["any", [">=", ["zoom"], 9], ["<=", ["get", "rank"], 4]]
+    },
+    {
+      "id": "place-city",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "city_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Bold"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, ["match", ["get", "rank"], [1], 12, 10], 7, ["match", ["get", "rank"], [1], 17, [2, 3], 14, 12], 11, ["match", ["get", "rank"], [1], 26, [2, 3], 22, 18], 14, 28],
+        "text-max-width": 8,
+        "symbol-sort-key": ["get", "rank"],
+        "text-padding": 8,
+        "text-letter-spacing": 0.01
+      },
+      "paint": {
+        "text-color": "#e6e0d3",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.8,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 3,
+      "maxzoom": 15,
+      "filter": ["any", [">=", ["zoom"], 6], ["<=", ["get", "rank"], 1], ["==", ["get", "capital"], 20]]
+    },
+    {
+      "id": "country",
+      "type": "symbol",
+      "source": "planet",
+      "source-layer": "country_label",
+      "layout": {
+        "text-field": ["to-string", ["at", 0, ["split", ["to-string", ["coalesce", ["get", "name:sr-Latn"], ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["join", ["split", ["to-string", ["coalesce", ["get", "name:sr"], ["case", ["any", ["in", "Ъ", ["to-string", ["get", "name"]]], ["in", "Ы", ["to-string", ["get", "name"]]], ["in", "Ь", ["to-string", ["get", "name"]]], ["in", "Й", ["to-string", ["get", "name"]]], ["in", "Щ", ["to-string", ["get", "name"]]], ["in", "Ю", ["to-string", ["get", "name"]]], ["in", "Я", ["to-string", ["get", "name"]]], ["in", "Э", ["to-string", ["get", "name"]]], ["in", "І", ["to-string", ["get", "name"]]], ["in", "Ї", ["to-string", ["get", "name"]]], ["in", "Є", ["to-string", ["get", "name"]]], ["in", "Ґ", ["to-string", ["get", "name"]]], ["in", "ъ", ["to-string", ["get", "name"]]], ["in", "ы", ["to-string", ["get", "name"]]], ["in", "ь", ["to-string", ["get", "name"]]], ["in", "й", ["to-string", ["get", "name"]]], ["in", "щ", ["to-string", ["get", "name"]]], ["in", "ю", ["to-string", ["get", "name"]]], ["in", "я", ["to-string", ["get", "name"]]], ["in", "э", ["to-string", ["get", "name"]]], ["in", "і", ["to-string", ["get", "name"]]], ["in", "ї", ["to-string", ["get", "name"]]], ["in", "є", ["to-string", ["get", "name"]]], ["in", "ґ", ["to-string", ["get", "name"]]], ["in", "ѓ", ["to-string", ["get", "name"]]], ["in", "ќ", ["to-string", ["get", "name"]]], ["in", "ѕ", ["to-string", ["get", "name"]]]], ["coalesce", ["get", "name:en"], ["get", "name"]], ["get", "name"]]]], "А"], "A"], "Б"], "B"], "В"], "V"], "Г"], "G"], "Д"], "D"], "Ђ"], "Đ"], "Е"], "E"], "Ж"], "Ž"], "З"], "Z"], "И"], "I"], "Ј"], "J"], "К"], "K"], "Л"], "L"], "Љ"], "Lj"], "М"], "M"], "Н"], "N"], "Њ"], "Nj"], "О"], "O"], "П"], "P"], "Р"], "R"], "С"], "S"], "Т"], "T"], "Ћ"], "Ć"], "У"], "U"], "Ф"], "F"], "Х"], "H"], "Ц"], "C"], "Ч"], "Č"], "Џ"], "Dž"], "Ш"], "Š"], "а"], "a"], "б"], "b"], "в"], "v"], "г"], "g"], "д"], "d"], "ђ"], "đ"], "е"], "e"], "ж"], "ž"], "з"], "z"], "и"], "i"], "ј"], "j"], "к"], "k"], "л"], "l"], "љ"], "lj"], "м"], "m"], "н"], "n"], "њ"], "nj"], "о"], "o"], "п"], "p"], "р"], "r"], "с"], "s"], "т"], "t"], "ћ"], "ć"], "у"], "u"], "ф"], "f"], "х"], "h"], "ц"], "c"], "ч"], "č"], "џ"], "dž"], "ш"], "š"]]], " / "]]],
+        "text-font": ["PT Sans Bold"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 1, ["case", ["<=", ["get", "rank"], 1], 11, 9], 6, ["case", ["<=", ["get", "rank"], 2], 20, 15]],
+        "text-max-width": 7,
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.18,
+        "symbol-sort-key": ["get", "rank"]
+      },
+      "paint": {
+        "text-color": "#7d6b8e",
+        "text-halo-color": "#15181d",
+        "text-halo-width": 1.6,
+        "text-halo-blur": 0.4
+      },
+      "metadata": {"ns:label": "name"},
+      "minzoom": 1,
+      "maxzoom": 8,
+      "filter": ["any", ["<=", ["get", "rank"], 3], [">=", ["zoom"], 6]]
+    }
+  ]
+}

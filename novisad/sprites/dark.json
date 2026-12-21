@@ -1,0 +1,199 @@
+{
+ "museum": {
+  "x": 0,
+  "y": 0,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "theatre": {
+  "x": 24,
+  "y": 0,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "library": {
+  "x": 48,
+  "y": 0,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "worship": {
+  "x": 72,
+  "y": 0,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "monument": {
+  "x": 96,
+  "y": 0,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "castle": {
+  "x": 120,
+  "y": 0,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "attraction": {
+  "x": 144,
+  "y": 0,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "viewpoint": {
+  "x": 168,
+  "y": 0,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "university": {
+  "x": 0,
+  "y": 24,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "school": {
+  "x": 24,
+  "y": 24,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "hospital": {
+  "x": 48,
+  "y": 24,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "pharmacy": {
+  "x": 72,
+  "y": 24,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "restaurant": {
+  "x": 96,
+  "y": 24,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "cafe": {
+  "x": 120,
+  "y": 24,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "bar": {
+  "x": 144,
+  "y": 24,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "shop": {
+  "x": 168,
+  "y": 24,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "hotel": {
+  "x": 0,
+  "y": 48,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "bus": {
+  "x": 24,
+  "y": 48,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "rail": {
+  "x": 48,
+  "y": 48,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "oneway": {
+  "x": 72,
+  "y": 48,
+  "width": 16,
+  "height": 8,
+  "pixelRatio": 1
+ },
+ "shield-motorway": {
+  "x": 96,
+  "y": 48,
+  "width": 22,
+  "height": 18,
+  "pixelRatio": 1,
+  "stretchX": [
+   [
+    5,
+    17
+   ]
+  ],
+  "stretchY": [
+   [
+    5,
+    13
+   ]
+  ],
+  "content": [
+   5,
+   3,
+   17,
+   15
+  ]
+ },
+ "shield-road": {
+  "x": 120,
+  "y": 48,
+  "width": 22,
+  "height": 18,
+  "pixelRatio": 1,
+  "stretchX": [
+   [
+    5,
+    17
+   ]
+  ],
+  "stretchY": [
+   [
+    5,
+    13
+   ]
+  ],
+  "content": [
+   5,
+   3,
+   17,
+   15
+  ]
+ },
+ "dot": {
+  "x": 144,
+  "y": 48,
+  "width": 10,
+  "height": 10,
+  "pixelRatio": 1
+ }
+}

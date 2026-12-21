@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novi Sad basemap style: one design from country to doorstep · Stefan Nikolić</title>
+<meta name="description" content="A complete basemap style in GL style JSON on MapTiler Planet v4: light and dark themes, Serbian Latin and Cyrillic labels, a custom icon set, 3D buildings and a glTF landmark.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711%27 fill=%27%2399693a%27/%3E%3Cpath fill=%27%23fff%27 d=%27M6.6 6.6h2.1v2h1.6v-2h3.4v2h1.6v-2h2.1v11.4H6.6z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../danube/lib/maplibre-gl.css">
+<style>
+  :root { --paper:#f6f2ea; --ink:#2f2c27; --muted:#7a7163; --line:#e0d8c9; --accent:#c46f4f; --chip:#ffffff; }
+  body.dark { --paper:#1d2128; --ink:#e6e0d3; --muted:#9b9486; --line:#323843; --accent:#d59567; --chip:#262b34; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--paper); }
+  #map { position:absolute; inset:0; }
+  .panel { position:absolute; top:14px; left:14px; bottom:14px; width:330px; z-index:2; display:flex; flex-direction:column;
+    background:color-mix(in srgb, var(--paper) 94%, transparent); border-radius:10px; box-shadow:0 6px 28px rgba(0,0,0,.18); overflow:hidden; }
+  .head { padding:20px 22px 12px; border-bottom:1px solid var(--line); }
+  .kicker { font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-size:26px; line-height:1.15; margin:4px 0 4px; font-weight:700; letter-spacing:-.01em; }
+  .sub { font-size:13.5px; color:var(--muted); line-height:1.45; }
+  .body { overflow-y:auto; flex:1; padding:14px 22px 6px; }
+  h2 { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:14px 0 8px; font-weight:600; }
+  h2:first-child { margin-top:0; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+  .seg button { flex:1; border:0; border-left:1px solid var(--line); background:var(--chip); color:var(--ink); padding:8px 4px; font:inherit; font-size:13px; cursor:pointer; }
+  .seg button:first-child { border-left:0; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  .ladder { list-style:none; margin:0; padding:0; border-left:2px solid var(--line); }
+  .ladder li { position:relative; padding:7px 0 7px 16px; cursor:pointer; }
+  .ladder li::before { content:""; position:absolute; left:-6px; top:13px; width:10px; height:10px; border-radius:50%; background:var(--paper); border:2px solid var(--line); box-sizing:border-box; }
+  .ladder li.on::before { background:var(--accent); border-color:var(--accent); }
+  .ladder .z { font-variant-numeric:tabular-nums; font-size:12px; color:var(--muted); }
+  .ladder .t { font-size:14px; font-weight:600; }
+  .ladder li.on .t { color:var(--accent); }
+  .ladder .d { font-size:12.5px; color:var(--muted); line-height:1.4; display:none; }
+  .ladder li.on .d { display:block; }
+  .spots { display:flex; flex-wrap:wrap; gap:6px; }
+  .spots button { font:inherit; font-size:12.5px; border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:99px; padding:5px 11px; cursor:pointer; }
+  .spots button:hover { border-color:var(--accent); }
+  .foot { padding:11px 22px 14px; border-top:1px solid var(--line); font-size:12.5px; display:flex; justify-content:space-between; }
+  .foot a { color:var(--accent); text-decoration:none; }
+  .zoomtag { position:absolute; right:12px; bottom:34px; z-index:2; font-size:12px; font-variant-numeric:tabular-nums; background:color-mix(in srgb, var(--paper) 90%, transparent); border-radius:6px; padding:4px 9px; color:var(--muted); }
+  .mtlogo { position:absolute; left:360px; bottom:12px; z-index:1; line-height:0; }
+  .mtlogo img { height:26px; }
+  .maplibregl-popup-content { background:var(--paper); color:var(--ink); border-radius:7px; font-size:12.5px; padding:10px 13px; line-height:1.5; }
+  .maplibregl-popup-content b { font-size:14px; }
+  .maplibregl-popup-content span { color:var(--muted); }
+  body.dark .maplibregl-popup-tip { border-top-color:var(--paper); border-bottom-color:var(--paper); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  @media (max-width:760px) {
+    .panel { top:auto; left:8px; right:8px; bottom:8px; width:auto; max-height:44vh; }
+    .head { padding:12px 16px 8px; } h1 { font-size:20px; } .sub { display:none; } .body { padding:10px 16px 4px; } .foot { padding:8px 16px 10px; }
+    .zoomtag { display:none; }
+    .mtlogo { left:auto; right:12px; bottom:calc(44vh + 16px); }
+  }
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of Novi Sad"></div>
+
+<aside class="panel">
+  <div class="head">
+    <div class="kicker">Basemap style</div>
+    <h1>Novi Sad</h1>
+    <div class="sub">One design from the whole country down to the front door. GL style JSON on MapTiler Planet v4.</div>
+  </div>
+  <div class="body">
+    <h2>Theme</h2>
+    <div class="seg" id="theme"><button data-v="light">Light</button><button data-v="dark">Night</button></div>
+    <h2>Labels</h2>
+    <div class="seg" id="lang"><button data-v="latin" lang="sr-Latn">Latinica</button><button data-v="cyrillic" lang="sr-Cyrl">Ћирилица</button><button data-v="english" lang="en">English</button></div>
+    <h2>View</h2>
+    <div class="seg" id="dim"><button data-v="2d">2D</button><button data-v="3d">3D buildings &amp; bridge</button></div>
+    <h2>What appears when</h2>
+    <ol class="ladder" id="ladder"></ol>
+    <h2>Go to</h2>
+    <div class="spots" id="spots"></div>
+  </div>
+  <div class="foot"><a href="../#novisad">About this style</a><a href="styles/light.json" target="_blank">style.json</a></div>
+</aside>
+<a class="mtlogo" href="https://www.maptiler.com" target="_blank" rel="noopener"><img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler logo"></a>
+<div class="zoomtag" id="ztag">z 12.6</div>
+
+<script type="module">
+import * as maplibregl from '../danube/lib/maplibre-gl.mjs';
+
+const MAPTILER_KEY = 'iTnznHWNdsYTjCpBpMtI';
+const BRIDGE = { lng: 19.84969, lat: 45.233858 };
+
+// the style files carry no key: it is added here, for MapTiler requests only
+const transformRequest = (url) => {
+  if (!url.startsWith('https://api.maptiler.com/')) return { url };
+  const u = new URL(url);
+  u.searchParams.set('key', MAPTILER_KEY);
+  return { url: u.href };
+};
+
+const params = new URLSearchParams(location.search);
+const state = {
+  theme: ['light', 'dark'].includes(params.get('theme')) ? params.get('theme') : 'light',
+  lang: ['latin', 'cyrillic', 'english'].includes(params.get('lang')) ? params.get('lang') : 'latin',
+  d3: params.get('view') === '3d',
+};
+
+const cache = {};
+async function loadStyle(theme) {
+  if (!cache[theme]) {
+    const s = await (await fetch(`styles/${theme}.json`)).json();
+    s.sprite = new URL(`sprites/${theme}`, location.href).href;
+    cache[theme] = s;
+  }
+  const s = structuredClone(cache[theme]);
+  const expr = s.metadata['ns:languages'][state.lang];
+  for (const l of s.layers) if (l.metadata?.['ns:label']) l.layout['text-field'] = expr;
+  if (state.d3) apply3d(s);
+  return s;
+}
+const bridgeInfo = await (await fetch('models/liberty_bridge.json')).json();
+function apply3d(s) {
+  for (const l of s.layers) {
+    if (l.id === 'building-3d') l.layout.visibility = 'visible';
+    if (l.id === 'building') l.maxzoom = 13.5;
+    // the model replaces the flat drawing of Liberty Bridge
+    if (['bridge-case', 'bridge-fill', 'street-major', 'path', 'oneway'].includes(l.id)) l.filter = ['all', l.filter, ['!', ['within', bridgeInfo.hide]]];
+  }
+  s.terrain = { source: 'terrain', exaggeration: 1.2 };
+  s.sky = state.theme === 'light'
+    ? { 'sky-color': '#bcd9ea', 'horizon-color': '#f1ece0', 'fog-color': '#f1ece0', 'fog-ground-blend': .85, 'sky-horizon-blend': .7 }
+    : { 'sky-color': '#0b1017', 'horizon-color': '#1a1e25', 'fog-color': '#1a1e25', 'fog-ground-blend': .8, 'sky-horizon-blend': .8 };
+}
+
+const LADDER = [
+  { z: 5.2, from: 0, c: [20.2, 44.6], t: 'Country', d: 'Borders, the big rivers, motorways. Only capitals and the largest cities get a name.' },
+  { z: 8.3, from: 7, c: [19.9, 45.2], t: 'Region', d: 'Main roads and towns enter by rank. Fruška Gora shows as forest and shaded relief. Motorways get green shields, as on Serbian road signs.' },
+  { z: 11.2, from: 10, c: [19.86, 45.24], t: 'City and villages', d: 'Villages, suburbs, railways, built-up areas. The city keeps the largest label, its suburbs step back in spaced capitals.' },
+  { z: 13.6, from: 13, c: [19.846, 45.255], t: 'Neighbourhood', d: 'Every street, buildings, quarters. Museums, theatres and landmarks come first.' },
+  { z: 15.6, from: 15, c: [19.8455, 45.2555], t: 'Street', d: 'Street names, schools, churches, shops. Footpaths as dashes, steps as short ticks.' },
+  { z: 17.4, from: 16.8, c: [19.8447, 45.2566], t: 'Doorstep', d: 'House numbers, cafés, pharmacies, bus stops, one-way arrows.' },
+];
+const SPOTS = [
+  ['Trg slobode', { center: [19.8451, 45.2551], zoom: 16.6, pitch: 0, bearing: 0 }],
+  ['Petrovaradin Fortress', { center: [19.8632, 45.2526], zoom: 15.6, pitch: 55, bearing: 30 }, true],
+  ['Liberty Bridge', { center: [19.8492, 45.2348], zoom: 15.9, pitch: 68, bearing: 12 }, true],
+  ['Fruška Gora', { center: [19.72, 45.155], zoom: 11.4, pitch: 58, bearing: -12 }, true],
+];
+
+const map = new maplibregl.Map({
+  container: 'map',
+  style: await loadStyle(state.theme),
+  center: [19.8459, 45.2529], zoom: 13.3, pitch: state.d3 ? 58 : 0,
+  hash: true, maxPitch: 75, transformRequest,
+  canvasContextAttributes: { antialias: true },
+  attributionControl: false,
+});
+const small = innerWidth <= 760;
+map.addControl(new maplibregl.AttributionControl({ compact: true }), small ? 'top-left' : 'bottom-right');
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+if (!small) map.addControl(new maplibregl.ScaleControl({ maxWidth: 110 }), 'bottom-right');
+if (!small) map.setPadding({ left: 340 });
+
+// ---- 3D landmark: a glTF model of Liberty Bridge in a three.js custom layer --------------------
+let bridgeScene;   // the model survives theme switches; only the layer is re-added
+async function bridgeLayer() {
+  const T = await import('./lib/three-gltf.min.js');
+  if (!bridgeScene) {
+    const gltf = await new T.GLTFLoader().loadAsync('models/liberty_bridge.glb');
+    bridgeScene = new T.Scene();
+    bridgeScene.add(gltf.scene);
+    bridgeScene.add(new T.HemisphereLight(0xfff6e8, 0x8d8f94, 1.9));
+    const sun = new T.DirectionalLight(0xfff1dc, 2.4);
+    sun.position.set(-.6, 1, .8);                      // from the south-west, like the buildings
+    bridgeScene.add(sun);
+  }
+  bridgeScene.traverse((o) => { if (o.userData.deck || o.material?.name === 'asphalt') { o.userData.deck = true; o.material = new T.MeshBasicMaterial({ color: state.theme === 'dark' ? '#a8794f' : '#efb27a' }); } });
+  bridgeScene.children.forEach((o) => { if (o.isLight) o.intensity = state.theme === 'dark' ? .75 : (o.isHemisphereLight ? 1.9 : 2.4); });
+  return {
+    id: 'bridge-model', type: 'custom', renderingMode: '3d',
+    onAdd(m, gl) {
+      this.camera = new T.Camera();
+      this.renderer = new T.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true });
+      this.renderer.autoClear = false;
+    },
+    onRemove() { this.renderer?.dispose(); },
+    render(gl, args) {
+      const alt = map.getTerrain() ? (map.queryTerrainElevation(BRIDGE) ?? 0) : 0;
+      const o = maplibregl.MercatorCoordinate.fromLngLat(BRIDGE, alt);
+      const s = o.meterInMercatorCoordinateUnits();
+      const local = new T.Matrix4().makeTranslation(o.x, o.y, o.z)
+        .scale(new T.Vector3(s, -s, s)).multiply(new T.Matrix4().makeRotationX(Math.PI / 2));
+      this.camera.projectionMatrix = new T.Matrix4().fromArray(args.defaultProjectionData.mainMatrix).multiply(local);
+      this.renderer.resetState();
+      this.renderer.render(bridgeScene, this.camera);
+    },
+  };
+}
+async function addBridge() {
+  if (!state.d3) return;
+  const layer = await bridgeLayer();
+  if (state.d3 && !map.getLayer('bridge-model')) map.addLayer(layer, map.getStyle().layers.find((l) => l.type === 'symbol' && l.id !== 'oneway')?.id);
+}
+map.on('style.load', addBridge);
+
+// ---- controls ---------------------------------------------------------------------------------
+const press = (id, v) => document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+async function restyle() {
+  document.body.classList.toggle('dark', state.theme === 'dark');
+  press('theme', state.theme); press('lang', state.lang); press('dim', state.d3 ? '3d' : '2d');
+  const q = new URLSearchParams();
+  if (state.theme !== 'light') q.set('theme', state.theme);
+  if (state.lang !== 'latin') q.set('lang', state.lang);
+  if (state.d3) q.set('view', '3d');
+  history.replaceState(null, '', `${location.pathname}${q.size ? '?' + q : ''}${location.hash}`);
+}
+async function applyStyle() { restyle(); map.setStyle(await loadStyle(state.theme), { diff: false }); }
+
+document.getElementById('theme').onclick = (e) => { const v = e.target.dataset.v; if (v && v !== state.theme) { state.theme = v; applyStyle(); } };
+document.getElementById('lang').onclick = (e) => {
+  const v = e.target.dataset.v; if (!v || v === state.lang) return;
+  state.lang = v; restyle();
+  const expr = map.getStyle().metadata['ns:languages'][v];
+  for (const l of map.getStyle().layers) if (l.metadata?.['ns:label']) map.setLayoutProperty(l.id, 'text-field', expr);
+};
+async function set3d(on) {
+  if (on === state.d3) return;
+  state.d3 = on;
+  await applyStyle();
+}
+document.getElementById('dim').onclick = (e) => {
+  const v = e.target.dataset.v; if (!v) return;
+  set3d(v === '3d');
+  map.easeTo({ pitch: v === '3d' ? 58 : 0, bearing: v === '3d' ? map.getBearing() || -20 : 0, duration: 900 });
+};
+
+const ladder = document.getElementById('ladder');
+LADDER.forEach((s) => {
+  const li = document.createElement('li');
+  li.tabIndex = 0;
+  li.innerHTML = `<div class="z">zoom ${Math.round(s.z)}</div><div class="t">${s.t}</div><div class="d">${s.d}</div>`;
+  li.onclick = () => map.flyTo({ center: s.c, zoom: s.z, pitch: state.d3 && s.z > 11 ? 55 : 0, bearing: 0, duration: 2200 });
+  li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } };
+  ladder.append(li);
+});
+const ztag = document.getElementById('ztag');
+function onZoom() {
+  const z = map.getZoom();
+  ztag.textContent = `z ${z.toFixed(1)}`;
+  const idx = LADDER.findLastIndex((s) => z >= s.from - .3);
+  [...ladder.children].forEach((li, i) => li.classList.toggle('on', i === idx));
+}
+map.on('zoom', onZoom); onZoom();
+
+const spots = document.getElementById('spots');
+SPOTS.forEach(([name, view, needs3d]) => {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.onclick = async () => { if (needs3d) await set3d(true); map.flyTo({ ...view, duration: 2600 }); };
+  spots.append(b);
+});
+
+// click a place or POI: its name in every script the data holds
+const clickable = () => map.getStyle().layers.filter((l) => l.id.startsWith('poi-') || l.id.startsWith('place-')).map((l) => l.id);
+map.on('click', (e) => {
+  const f = map.queryRenderedFeatures(e.point, { layers: clickable() })[0];
+  if (!f || !f.properties.name) return;
+  const p = f.properties, div = document.createElement('div');
+  const row = (k, v) => { if (!v) return; const d = document.createElement('div'); const s = document.createElement('span'); s.textContent = `${k}: `; d.append(s, v); div.append(d); };
+  const b = document.createElement('b'); b.textContent = p['name:sr-Latn'] || p.name; div.append(b);
+  row('local', p.name); row('latinica', p['name:sr-Latn']); row('english', p['name:en']); row('class', p.class);
+  new maplibregl.Popup({ offset: 10 }).setLngLat(f.geometry.type === 'Point' ? f.geometry.coordinates : e.lngLat).setDOMContent(div).addTo(map);
+});
+
+restyle();
+</script>
+</body>
+</html>

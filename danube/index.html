@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Danube in 3D: a journey from the Black Forest to the Black Sea · Stefan Nikolić</title>
 <meta name="description" content="Interactive 3D map of the Danube River basin: custom MapLibre GL JS style on MapTiler terrain, with HydroRIVERS discharge data.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <script src="lib/pmtiles.js"></script>
 <style>
@@ -38,12 +39,15 @@
   .ticks { display:flex; justify-content:space-between; font-size:10px; color:#666; }
   .rv { display:flex; align-items:center; gap:8px; margin-top:7px; }
   .rv span.l { display:inline-block; width:34px; background:var(--river); border-radius:3px; }
+  .mtlogo { position:absolute; left:392px; bottom:12px; z-index:1; line-height:0; }
+  .mtlogo img { height:26px; }
   .maplibregl-popup-content { font-size:12.5px; border-radius:6px; padding:9px 12px; }
   .maplibregl-ctrl-top-right { top: 6px; right: 6px; }
   @media (max-width: 760px) {
     .panel { top:auto; left:8px; right:8px; bottom:8px; width:auto; max-height:46vh; }
     h1 { font-size:28px; } .head { padding:14px 16px 10px; } .chapters li { padding:10px 16px; }
     .legend { display:none; }
+    .mtlogo { left:auto; right:12px; bottom:calc(46vh + 16px); }
   }
 </style>
 </head>
@@ -63,6 +67,8 @@
     <a href="../#danube">About this map</a>
   </div>
 </aside>
+
+<a class="mtlogo" href="https://www.maptiler.com" target="_blank" rel="noopener"><img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler logo"></a>
 
 <div class="legend">
   <b>ELEVATION</b>
