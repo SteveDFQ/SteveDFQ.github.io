@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danube in 3D: a journey from the Black Forest to the Black Sea · Stefan Nikolić</title>
+<meta name="description" content="Interactive 3D map of the Danube River basin: custom MapLibre GL JS style on MapTiler terrain, with HydroRIVERS discharge data.">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<script src="lib/pmtiles.js"></script>
+<style>
+  :root { --paper:#f3f0e8; --ink:#2d3740; --muted:#6b6a62; --river:#3a6d96; --accent:#b2412f; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font-family: system-ui, -apple-system, "Segoe UI", Lato, sans-serif; color:var(--ink); background:var(--paper); }
+  #map { position:absolute; inset:0; }
+  .panel { position:absolute; top:16px; left:16px; bottom:16px; width:360px; display:flex; flex-direction:column;
+    background:rgba(243,240,232,.93); backdrop-filter: blur(6px); border-radius:10px; box-shadow:0 6px 30px rgba(40,40,30,.18); overflow:hidden; z-index:2; }
+  .head { padding:22px 24px 14px; border-bottom:1px solid rgba(0,0,0,.08); }
+  .kicker { font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight:400; font-size:40px; letter-spacing:.18em; margin:4px 0 2px; }
+  .sub { font-family: Georgia, serif; font-style:italic; color:#4b5560; font-size:15px; }
+  .chapters { list-style:none; margin:0; padding:8px 0; overflow-y:auto; flex:1; }
+  .chapters li { padding:12px 24px; cursor:pointer; border-left:3px solid transparent; transition: background .2s; }
+  .chapters li:hover { background:rgba(0,0,0,.035); }
+  .chapters li.active { border-left-color:var(--accent); background:rgba(255,255,255,.55); }
+  .chapters .n { font-size:11px; color:var(--muted); letter-spacing:.15em; }
+  .chapters .t { font-weight:600; font-size:15px; margin-top:2px; }
+  .chapters .d { display:none; font-size:13.5px; line-height:1.5; color:#454b50; margin-top:6px; }
+  .chapters li.active .d { display:block; }
+  .foot { padding:12px 24px 16px; border-top:1px solid rgba(0,0,0,.08); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button { font:inherit; font-size:13px; border:1px solid #c9c4b8; background:#fff; color:var(--ink); padding:7px 12px; border-radius:6px; cursor:pointer; }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .foot a { font-size:12.5px; color:var(--river); margin-left:auto; }
+  .legend { position:absolute; right:16px; bottom:34px; z-index:2; background:rgba(243,240,232,.93); border-radius:8px; padding:10px 14px 9px;
+    box-shadow:0 4px 18px rgba(40,40,30,.15); font-size:11.5px; color:#444; width:250px; }
+  .legend b { font-size:10.5px; letter-spacing:.18em; color:var(--ink); }
+  .ramp { height:9px; margin:6px 0 3px; border:1px solid #b9b4a8; border-radius:2px;
+    background:linear-gradient(90deg, rgb(190,210,180), rgb(212,221,178), rgb(232,226,184), rgb(226,206,160), rgb(205,178,138), rgb(184,156,124), rgb(170,152,140), rgb(200,196,192), rgb(240,240,240)); }
+  .ticks { display:flex; justify-content:space-between; font-size:10px; color:#666; }
+  .rv { display:flex; align-items:center; gap:8px; margin-top:7px; }
+  .rv span.l { display:inline-block; width:34px; background:var(--river); border-radius:3px; }
+  .maplibregl-popup-content { font-size:12.5px; border-radius:6px; padding:9px 12px; }
+  .maplibregl-ctrl-top-right { top: 6px; right: 6px; }
+  @media (max-width: 760px) {
+    .panel { top:auto; left:8px; right:8px; bottom:8px; width:auto; max-height:46vh; }
+    h1 { font-size:28px; } .head { padding:14px 16px 10px; } .chapters li { padding:10px 16px; }
+    .legend { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<aside class="panel">
+  <div class="head">
+    <div class="kicker">A 3D journey down the</div>
+    <h1>DANUBE</h1>
+    <div class="sub">From the Black Forest to the Black Sea</div>
+  </div>
+  <ol class="chapters" id="chapters"></ol>
+  <div class="foot">
+    <button class="primary" id="play">▶ Play tour</button>
+    <button id="ex">Terrain ×1.5</button>
+    <a href="../#danube">About this map</a>
+  </div>
+</aside>
+
+<div class="legend">
+  <b>ELEVATION</b>
+  <div class="ramp"></div>
+  <div class="ticks"><span>0</span><span>400</span><span>1,100</span><span>2,200</span><span>3,500 m</span></div>
+  <div style="margin-top:8px"><b>MEAN DISCHARGE</b></div>
+  <div class="rv"><span class="l" style="height:2px"></span>10 m³/s</div>
+  <div class="rv"><span class="l" style="height:4px"></span>500 m³/s</div>
+  <div class="rv"><span class="l" style="height:7px"></span>6,500 m³/s, Danube at the delta</div>
+  <div style="margin-top:8px;color:#777">Basin in colour · land draining elsewhere is veiled</div>
+</div>
+
+<script type="module">
+import * as maplibregl from './lib/maplibre-gl.mjs';
+const MAPTILER_KEY = 'iTnznHWNdsYTjCpBpMtI';
+const K = `key=${MAPTILER_KEY}`;
+
+// PMTiles protocol for our own vector data (rivers, basin, label lines)
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol('pmtiles', protocol.tile);
+const dataUrl = new URL('data/danube.pmtiles', location.href).href;
+
+const PAPER = '#f3f0e8', RIVER = '#3a6d96', RIVERLAB = '#24577f', INK = '#2d3740';
+
+const style = {
+  version: 8,
+  name: 'Danube basin · custom style by Stefan Nikolić',
+  glyphs: `https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?${K}`,
+  sources: {
+    dem:   { type: 'raster-dem', url: `https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?${K}`, tileSize: 256 },
+    dem3d: { type: 'raster-dem', url: `https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?${K}`, tileSize: 256 },
+    omt:   { type: 'vector', url: `https://api.maptiler.com/tiles/v3/tiles.json?${K}` },
+    danube:{ type: 'vector', url: `pmtiles://${dataUrl}`,
+             attribution: 'Rivers & basin: <a href="https://www.hydrosheds.org" target="_blank">HydroSHEDS</a> · Labels: Natural Earth' }
+  },
+  terrain: { source: 'dem3d', exaggeration: 1.5 },
+  sky: { 'sky-color': '#a9c4d8', 'horizon-color': '#efe9dc', 'fog-color': '#efe9dc', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.85, 'fog-ground-blend': 0.92 },
+  layers: [
+    { id: 'paper', type: 'background', paint: { 'background-color': PAPER } },
+    // hypsometric tint straight from the DEM (same ramp as the printed poster)
+    { id: 'relief-colour', type: 'color-relief', source: 'dem', paint: {
+        'color-relief-color': ['interpolate', ['linear'], ['elevation'],
+          -50, 'rgb(198,214,196)', 0, 'rgb(190,210,180)', 80, 'rgb(186,207,170)', 200, 'rgb(212,221,178)', 400, 'rgb(232,226,184)',
+          700, 'rgb(226,206,160)', 1100, 'rgb(205,178,138)', 1600, 'rgb(184,156,124)', 2200, 'rgb(170,152,140)',
+          2800, 'rgb(200,196,192)', 3500, 'rgb(240,240,240)', 4600, 'rgb(255,255,255)'] } },
+    { id: 'hillshade', type: 'hillshade', source: 'dem', paint: {
+        'hillshade-method': 'multidirectional',
+        'hillshade-illumination-direction': [270, 315, 0, 345],
+        'hillshade-illumination-altitude': [35, 40, 35, 45],
+        'hillshade-highlight-color': ['rgba(255,252,240,0.35)', 'rgba(255,252,240,0.5)', 'rgba(255,252,240,0.25)', 'rgba(255,252,240,0.2)'],
+        'hillshade-shadow-color': ['rgba(60,48,35,0.35)', 'rgba(60,48,35,0.55)', 'rgba(60,48,35,0.3)', 'rgba(60,48,35,0.25)'],
+        'hillshade-exaggeration': 0.75 } },
+    { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', filter: ['!=', ['get', 'brunnel'], 'tunnel'],
+      paint: { 'fill-color': '#b6cfe0', 'fill-outline-color': '#8fb0c6' } },
+    // veil over land that drains elsewhere
+    { id: 'outside-basin', type: 'fill', source: 'danube', 'source-layer': 'mask',
+      paint: { 'fill-color': PAPER, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.62, 9, 0.4] } },
+    { id: 'border', type: 'line', source: 'omt', 'source-layer': 'boundary',
+      filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1], ['!=', ['get', 'disputed'], 1]],
+      paint: { 'line-color': '#55504a', 'line-opacity': 0.5, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.6, 10, 1.4], 'line-dasharray': [3, 1.5] } },
+    // small streams from OpenMapTiles once zoomed in
+    { id: 'streams', type: 'line', source: 'omt', 'source-layer': 'waterway', minzoom: 8,
+      filter: ['all', ['match', ['get', 'class'], ['river', 'stream', 'canal'], true, false], ['!=', ['get', 'brunnel'], 'tunnel']],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': RIVER, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9, 0.8],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 8, ['match', ['get', 'class'], 'river', 1.2, 0.3], 14, ['match', ['get', 'class'], 'river', 3, 1.2]] } },
+    // HydroRIVERS network, width ∝ √discharge (as on the poster)
+    { id: 'rivers', type: 'line', source: 'danube', 'source-layer': 'rivers',
+      filter: ['>=', ['get', 'q'], ['step', ['zoom'], 60, 5, 25, 6, 10, 7, 3]],
+      layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'q'] },
+      paint: { 'line-color': RIVER, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 1, 9.2, 0],
+        'line-width': ['interpolate', ['exponential', 1.5], ['zoom'],
+          4, ['+', 0.25, ['*', 0.03, ['sqrt', ['get', 'q']]]],
+          8, ['+', 0.6, ['*', 0.09, ['sqrt', ['get', 'q']]]],
+          11, ['+', 1.2, ['*', 0.2, ['sqrt', ['get', 'q']]]]] } },
+    { id: 'basin-glow', type: 'line', source: 'danube', 'source-layer': 'basin',
+      paint: { 'line-color': '#ffffff', 'line-opacity': 0.5, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 4, 10, 9] } },
+    { id: 'basin-edge', type: 'line', source: 'danube', 'source-layer': 'basin',
+      paint: { 'line-color': '#5e4b38', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.1, 10, 2.2] } },
+    // labels
+    { id: 'river-names', type: 'symbol', source: 'danube', 'source-layer': 'river_labels', maxzoom: 8.5,
+      filter: ['>=', ['get', 'rank'], ['step', ['zoom'], 1.5, 6.5, 1]],
+      layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': ['PT Serif Italic'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4, ['*', 5.5, ['get', 'rank']], 8, ['+', 9, ['*', 3, ['get', 'rank']]]],
+        'text-letter-spacing': 0.12, 'symbol-spacing': 360, 'text-max-angle': 40, 'text-allow-overlap': true },
+      paint: { 'text-color': RIVERLAB, 'text-halo-color': 'rgba(243,240,232,0.85)', 'text-halo-width': 1.4 } },
+    { id: 'waterway-names', type: 'symbol', source: 'omt', 'source-layer': 'waterway', minzoom: 8.5,
+      filter: ['==', ['get', 'class'], 'river'],
+      layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['PT Serif Italic'],
+        'text-size': 13, 'symbol-spacing': 400, 'text-max-angle': 30 },
+      paint: { 'text-color': RIVERLAB, 'text-halo-color': 'rgba(243,240,232,0.85)', 'text-halo-width': 1.4 } },
+    { id: 'sea-names', type: 'symbol', source: 'omt', 'source-layer': 'water_name', filter: ['==', ['get', 'class'], 'sea'],
+      layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['PT Serif Italic'], 'text-size': 15, 'text-letter-spacing': 0.3 },
+      paint: { 'text-color': '#5f87a6' } },
+    { id: 'countries', type: 'symbol', source: 'omt', 'source-layer': 'place', maxzoom: 7, filter: ['all', ['==', ['get', 'class'], 'country'], ['<=', ['coalesce', ['get', 'rank'], 9], 4]],
+      layout: { 'text-field': ['upcase', ['coalesce', ['get', 'name:en'], ['get', 'name']]], 'text-font': ['Lato Regular'], 'text-size': 12, 'text-letter-spacing': 0.35 },
+      paint: { 'text-color': '#6b6a62', 'text-halo-color': 'rgba(243,240,232,0.7)', 'text-halo-width': 1.2 } },
+    { id: 'towns', type: 'symbol', source: 'omt', 'source-layer': 'place', minzoom: 8,
+      filter: ['match', ['get', 'class'], 'town', ['>=', ['zoom'], 9.5], 'village', ['>=', ['zoom'], 12], false],
+      layout: { 'text-field': ['coalesce', ['get', 'name:latin'], ['get', 'name']], 'text-font': ['Lato Regular'], 'text-size': ['match', ['get', 'class'], 'town', 12, 10.5] },
+      paint: { 'text-color': '#3a434a', 'text-halo-color': 'rgba(243,240,232,0.9)', 'text-halo-width': 1.3 } },
+    { id: 'cities', type: 'symbol', source: 'omt', 'source-layer': 'place',
+      filter: ['all', ['==', ['get', 'class'], 'city'], ['<=', ['coalesce', ['get', 'rank'], 10], ['step', ['zoom'], 2, 6, 5, 7, 10]]],
+      layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']], 'text-font': ['Lato Bold'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4, 11, 10, 16], 'icon-optional': true, 'text-anchor': 'left', 'text-offset': [0.5, 0],
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.5 },
+      paint: { 'text-color': INK, 'text-halo-color': 'rgba(243,240,232,0.92)', 'text-halo-width': 1.5 } }
+  ]
+};
+
+const map = new maplibregl.Map({
+  container: 'map', style, center: [18.9, 46.2], zoom: matchMedia('(max-width: 760px)').matches ? 4.35 : 5.15, pitch: 30, maxPitch: 80,
+  padding: matchMedia('(max-width: 760px)').matches ? { bottom: innerHeight * 0.46 } : { left: 380 },
+  attributionControl: { compact: true,
+    customAttribution: 'Style & data processing: Stefan Nikolić · Terrain: <a href="https://www.maptiler.com/copyright/" target="_blank">MapTiler</a>' }
+});
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+
+// --- the tour -------------------------------------------------------------
+const chapters = [
+  { t: 'The whole basin', c: [18.9, 46.2], z: 5.15, p: 30, b: 0,
+    d: '801,000 km² draining 19 countries, the most international river basin on Earth. Lines are HydroRIVERS reaches, with width growing with mean discharge.' },
+  { t: 'The source · Donaueschingen', c: [8.42, 47.93], z: 10.6, p: 58, b: -25,
+    d: 'In the Black Forest the Brigach and the Breg meet at Donaueschingen, the traditional start of the Danube. The Black Sea is about 2,850 km away.' },
+  { t: 'Alpine tributaries', c: [11.35, 47.2], z: 9.4, p: 70, b: 60,
+    d: 'The Inn, Salzach, Enns and Drava bring snow and glacier melt from the Alps. At Passau the Inn often carries more water than the Danube itself.' },
+  { t: 'The Wachau', c: [15.45, 48.36], z: 11.2, p: 66, b: 75,
+    d: 'Between Melk and Krems the river cuts through the Bohemian Massif. The Wachau valley is a UNESCO World Heritage cultural landscape.' },
+  { t: 'The Danube Bend', c: [18.96, 47.78], z: 11, p: 62, b: -35,
+    d: 'North of Budapest the Danube squeezes between the Visegrád and Börzsöny hills and turns sharply south onto the Great Hungarian Plain.' },
+  { t: 'Novi Sad & Fruška Gora', c: [19.8, 45.21], z: 10.6, p: 64, b: 165,
+    d: 'Home. The river passes Novi Sad and Petrovaradin Fortress at the foot of Fruška Gora, an island mountain rising out of the Pannonian plain.' },
+  { t: 'Đerdap · the Iron Gates', c: [22.22, 44.62], z: 10.8, p: 70, b: 75,
+    d: 'The Danube breaks through the Carpathians along the Serbia–Romania border, narrowing to about 150 m in the Kazan Gorge. The Đerdap I dam (1972) holds back a reservoir that reaches far upstream.' },
+  { t: 'The Delta', c: [29.1, 45.17], z: 8.6, p: 45, b: 0,
+    d: 'The river splits into the Chilia, Sulina and Sfântu Gheorghe branches. The Danube Delta is one of Europe\'s largest wetlands and a UNESCO World Heritage site.' }
+];
+const list = document.getElementById('chapters');
+chapters.forEach((ch, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<div class="n">${String(i + 1).padStart(2, '0')}</div><div class="t">${ch.t}</div><div class="d">${ch.d}</div>`;
+  li.onclick = () => { stopTour(); go(i); };
+  list.appendChild(li);
+});
+const isMobile = () => matchMedia('(max-width: 760px)').matches;
+function go(i) {
+  const ch = chapters[i];
+  [...list.children].forEach((li, j) => li.classList.toggle('active', j === i));
+  list.children[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const padding = isMobile() ? { bottom: innerHeight * 0.46 } : { left: 380 };
+  map.flyTo({ center: ch.c, zoom: ch.z - (isMobile() ? 0.8 : 0), pitch: ch.p, bearing: ch.b, padding, duration: i === 0 ? 3500 : 6500, essential: true, curve: 1.5 });
+}
+let timer = null; const playBtn = document.getElementById('play');
+function stopTour() { clearTimeout(timer); timer = null; playBtn.textContent = '▶ Play tour'; }
+function tour(i) { go(i); timer = setTimeout(() => tour((i + 1) % chapters.length), 11000); }
+playBtn.onclick = () => { if (timer) stopTour(); else { playBtn.textContent = '❚❚ Pause'; tour(Math.max(0, [...list.children].findIndex(li => li.classList.contains('active')) + 1) % chapters.length); } };
+let ex = 1.5; const exBtn = document.getElementById('ex');
+exBtn.onclick = () => { ex = ex === 1.5 ? 2.5 : ex === 2.5 ? 1 : 1.5; map.setTerrain({ source: 'dem3d', exaggeration: ex }); exBtn.textContent = `Terrain ×${ex}`; };
+
+// river info on click
+map.on('click', 'rivers', e => {
+  const p = e.features[0].properties;
+  new maplibregl.Popup({ closeButton: false }).setLngLat(e.lngLat)
+    .setHTML(`<b>Mean discharge</b> ${Number(p.q).toLocaleString('en')} m³/s<br><b>Upstream area</b> ${Number(p.up).toLocaleString('en')} km²`).addTo(map);
+});
+map.on('mouseenter', 'rivers', () => map.getCanvas().style.cursor = 'pointer');
+map.on('mouseleave', 'rivers', () => map.getCanvas().style.cursor = '');
+
+list.children[0].classList.add('active');
+</script>
+</body>
+</html>
