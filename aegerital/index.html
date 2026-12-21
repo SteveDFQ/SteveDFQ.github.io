@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ägerital: from photo to map · Stefan Nikolić</title>
+<meta name="description" content="Swipe between an aerial photo and a map drawn from the same place. Every tree found in 4 km² of the Ägeri valley, shown at its LiDAR height.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%23dbe6ae%27/%3E%3Cpath fill=%27%231f5a45%27 d=%27M12 3l6 9h-3l4 6H5l4-6H6z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../danube/lib/maplibre-gl.css">
+<style>
+  :root { --paper:#fbfaf0; --ink:#21302a; --muted:#5d6b61; --line:#d9dcc6; --accent:#1f5a45; --hot:#d9541e; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#dbe6ae; }
+  body { --cut:50%; }
+  #photo, #map { position:absolute; inset:0; }
+  /* only the drawing is cut, so the buttons and the sources stay visible over the photo */
+  #map { pointer-events:none; background:none; }
+  #map .maplibregl-canvas-container { clip-path:inset(0 0 0 var(--cut)); pointer-events:auto; position:absolute; inset:0; }
+  #map .maplibregl-popup { pointer-events:auto; }
+  .divider { position:absolute; top:0; bottom:0; left:var(--cut); width:4px; margin-left:-2px; background:#fff; box-shadow:0 0 8px #0006; z-index:3; cursor:ew-resize; touch-action:none; }
+  .divider::after { content:""; position:absolute; inset:0 -16px; }
+  .knob { position:absolute; top:50%; left:50%; width:46px; height:46px; margin:-23px; border-radius:50%; background:#fff; box-shadow:0 2px 10px #0005; display:grid; place-items:center; z-index:1; }
+  .tag { position:absolute; top:16px; font-size:13px; font-weight:600; background:#fffd; border-radius:6px; padding:4px 10px; white-space:nowrap; pointer-events:none; }
+  .tag.p { right:16px; }
+  .tag.m { left:16px; }
+  body.only .divider { display:none; }
+  /* the panel is its own column on the left; the map fills the rest */
+  #stage { position:absolute; top:0; bottom:0; left:340px; right:0; overflow:hidden; }
+  .panel { position:absolute; left:0; top:0; bottom:0; width:340px; overflow:auto; z-index:4; background:var(--paper); box-shadow:1px 0 0 var(--line), 4px 0 16px #0002; padding:22px 22px 16px; }
+  h1 { font-size:25px; line-height:1.12; margin:0 0 6px; letter-spacing:-.01em; }
+  .sub { font-size:14px; color:var(--muted); line-height:1.45; margin:0 0 14px; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; margin-bottom:10px; }
+  .seg button { flex:1; border:0; border-left:1px solid var(--line); background:#fff; color:var(--ink); padding:9px 4px; font:inherit; font-size:14px; cursor:pointer; min-height:38px; }
+  .seg button:first-child { border-left:0; }
+  .seg button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.4; padding:4px 0 10px; cursor:pointer; }
+  .check input { width:18px; height:18px; margin:1px 0 0; accent-color:var(--hot); flex:none; }
+  .check span span { color:var(--muted); font-size:13px; display:block; }
+  .key { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; border-top:1px solid var(--line); padding-top:12px; font-size:13px; text-align:center; color:var(--muted); }
+  .key canvas { width:32px; height:32px; display:block; margin:0 auto 2px; }
+  .key b { display:block; color:var(--ink); font-size:16px; font-variant-numeric:tabular-nums; }
+  .spots { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 10px; }
+  .spots button { font:inherit; font-size:13px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:99px; padding:6px 12px; cursor:pointer; }
+  .spots button:hover { border-color:var(--accent); }
+  .foot { font-size:13px; }
+  .foot a { color:var(--accent); }
+  .mtlogo { position:absolute; left:12px; bottom:12px; z-index:4; line-height:0; }
+  .mtlogo img { height:26px; }
+  .eyebrow { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 5px; font-weight:600; }
+  .tool { border:1px solid var(--line); background:#fff; border-radius:9px; padding:10px 12px; margin:0 0 12px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .row .check { padding:0; font-weight:600; }
+  output { font-weight:700; font-variant-numeric:tabular-nums; color:var(--hot); font-size:15px; }
+  input[type=range] { width:100%; accent-color:var(--hot); margin:8px 0 0; }
+  .ticks { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); padding:0 2px; }
+  .bar { display:flex; height:10px; border-radius:5px; overflow:hidden; margin:10px 0 6px; background:#eee; }
+  .ok { background:#86ad4c; }
+  .st { background:repeating-linear-gradient(135deg, #e2601f 0 2px, #f6c9b0 2px 5px); }
+  .ot { background:#cfc9b4; }
+  .result dl { margin:0; font-size:13.5px; }
+  .result dl div { display:flex; justify-content:space-between; gap:8px; padding:2px 0; }
+  .result dt { color:var(--muted); display:flex; align-items:center; gap:6px; }
+  .result dd { margin:0; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .result .big dt, .result .big dd { color:var(--ink); font-weight:700; font-size:15px; }
+  .sw { width:11px; height:11px; border-radius:2px; display:inline-block; flex:none; }
+  .acts { display:flex; gap:6px; margin-top:10px; }
+  .acts button { white-space:nowrap; font:inherit; font-size:13px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:7px; padding:7px 9px; cursor:pointer; min-height:36px; }
+  .acts button.main { background:var(--accent); color:#fff; border-color:var(--accent); flex:1; }
+  .acts button:disabled { opacity:.45; cursor:default; }
+  .note { font-size:12px; color:var(--muted); line-height:1.4; margin:8px 0 0; }
+  #print { display:none; width:277mm; }
+  @media print {
+    html, body { height:auto; overflow:visible; background:#fff; }
+    body > *:not(#print) { display:none !important; }
+    #print { display:block; color:#21302a; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  #print .ph { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3mm; }
+  #print h2 { font-size:20pt; margin:0; }
+  #print .pdate { font-size:10pt; color:#5d6b61; margin:0; }
+  #print .pmap { position:relative; width:277mm; height:128mm; border:.3mm solid #21302a; }
+  #print .pmap img { width:100%; height:100%; display:block; }
+  #print .pscale { position:absolute; left:5mm; bottom:5mm; background:#fffe; padding:1.5mm 2.5mm 1mm; font-size:8.5pt; }
+  #print .pscale i { display:block; height:1.6mm; border:.3mm solid #21302a; background:linear-gradient(90deg, #21302a 50%, #fff 50%); margin-bottom:.8mm; }
+  #print .pnorth { position:absolute; right:5mm; top:5mm; background:#fffe; text-align:center; font-weight:700; font-size:10pt; padding:1mm 2.5mm; line-height:1.15; }
+  #print .pfoot { display:grid; grid-template-columns:72mm 1fr 1fr; gap:8mm; margin-top:4mm; font-size:9pt; }
+  #print .plegend p { margin:0 0 1.6mm; display:flex; gap:2mm; align-items:center; }
+  #print .psrc { color:#5d6b61; margin:0; line-height:1.45; }
+  /* a field taller than wide gets a portrait sheet: map on top, numbers and legend below */
+  #print.portrait { width:190mm; }
+  #print.portrait .pmap { width:190mm; height:180mm; }
+  #print.portrait .pfoot { grid-template-columns:1fr 1fr; gap:4mm 8mm; }
+  #print.portrait .psrc { grid-column:1 / -1; }
+  .lg-field { display:inline-block; width:13px; height:9px; border:2px solid #21302a; flex:none; }
+  .lg-tree { display:inline-block; width:10px; height:10px; border-radius:50%; background:#4e8f43; flex:none; }
+  .maplibregl-popup-content { background:var(--paper); color:var(--ink); border-radius:7px; font-size:13px; padding:10px 14px; line-height:1.5; }
+  .maplibregl-popup-content b { font-size:15px; display:block; }
+  :focus-visible { outline:3px solid var(--hot); outline-offset:1px; }
+  @media (max-width:760px) {
+    #stage { left:0; bottom:auto; height:52vh; }
+    .panel { top:52vh; width:auto; right:0; padding:14px 16px 10px; box-shadow:0 -1px 0 var(--line), 0 -4px 14px #0002; }
+    h1 { font-size:18px; margin-bottom:8px; }
+    .tag { top:58px; }
+  }
+</style>
+<style id="pagesize">@page { size:A4 landscape; margin:10mm; }</style>
+</head>
+<body>
+<main id="stage">
+<div id="photo" role="application" aria-label="Aerial photo of the Ägeri valley"></div>
+<div id="map" role="application" aria-label="Map of the same place"></div>
+<div class="divider" id="divider" role="slider" tabindex="0" aria-label="Move the border between photo and map" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+  <span class="tag p">Photo</span><span class="tag m">Map</span>
+  <div class="knob"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f5a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+</div>
+<a class="mtlogo" href="https://www.maptiler.com" target="_blank" rel="noopener"><img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler logo"></a>
+</main>
+<aside class="panel">
+  <p class="eyebrow">Ägerital · from photo to map</p>
+  <h1>How much of this field can be fertilised?</h1>
+  <p class="sub">Along streams, hedges and woods a strip of grass gets no fertiliser. Move the slider or draw your own field.</p>
+  <div class="tool">
+    <div class="row"><label class="check"><input type="checkbox" id="zone">Strip without fertiliser</label><output id="wout" for="width">10 m</output></div>
+    <input type="range" id="width" min="0" max="6" step="1" value="2" aria-label="Strip width">
+    <div class="ticks" aria-hidden="true"><span>3</span><span>5</span><span>10</span><span>15</span><span>20</span><span>30</span><span>50 m</span></div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <div class="acts"><button id="draw" class="main">Draw your field</button><button id="pdf" title="Save an A4 map as PDF">PDF</button><button id="gj" title="Download the field and its numbers for QGIS">GeoJSON</button></div>
+    <p class="note" id="note"></p>
+  </div>
+  <div class="seg" id="show"><button data-v="photo">Photo</button><button data-v="swipe">Compare</button><button data-v="map">Map</button></div>
+  <div class="seg" id="dim"><button data-v="2d">2D</button><button data-v="3d">3D</button></div>
+  <div class="key" id="key"></div>
+  <div class="spots" id="spots"></div>
+  <div class="foot"><a href="../#aegerital">How it was made</a></div>
+</aside>
+<section id="print" aria-hidden="true">
+  <header class="ph"><div><p class="eyebrow">Field check · Ägerital, Unterägeri, Switzerland</p><h2 id="p-title"></h2></div><p class="pdate" id="p-date"></p></header>
+  <div class="pmap"><img id="p-img" alt=""><div class="pscale"><i id="p-bar"></i><span id="p-len"></span></div><div class="pnorth">N<br>&#9650;</div></div>
+  <div class="pfoot">
+    <div class="result" id="p-nums"></div>
+    <div class="plegend"><p><i class="lg-field"></i>Field</p><p><i class="sw st"></i><span>Strip without fertiliser, <span id="p-width"></span> m along streams, hedges and woods</span></p><p><i class="sw ok"></i>Grassland that can be fertilised</p><p><i class="lg-tree"></i>Tree found in LiDAR data</p></div>
+    <p class="psrc">The Swiss legal minimum is 3 m. Areas are counted on a 1 m grid. For planning only, not a legal survey.<br><br>Photo, LiDAR, buildings, roads and streams: &copy; swisstopo. Base map: &copy; MapTiler &copy; OpenStreetMap contributors. Map design: Stefan Nikoli&#263;, stevedfq.github.io</p>
+  </div>
+</section>
+
+<script type="module">
+import * as maplibregl from '../danube/lib/maplibre-gl.mjs';
+import { mapStyle, photoStyle, ICONS, drawIcon } from './style.js';
+import { treeLayer } from './trees.js';
+import { loadGrid, measure } from './field.js';
+
+const KEY = 'iTnznHWNdsYTjCpBpMtI';
+const transformRequest = (url) => {
+  if (!url.startsWith('https://api.maptiler.com/')) return { url };
+  const u = new URL(url);
+  u.searchParams.set('key', KEY);
+  return { url: u.href };
+};
+const $ = (id) => document.getElementById(id);
+const load = async (f) => (await fetch(`data/${f}`)).json();
+const [sheet, stats] = await Promise.all([load('sheet.json'), load('stats.json')]);
+const params = new URLSearchParams(location.search);
+const small = innerWidth <= 760;
+const state = {
+  show: ['photo', 'map'].includes(params.get('show')) ? params.get('show') : 'swipe',
+  d3: params.get('view') === '3d',
+  zone: params.get('zone') !== '0',
+  w: stats.widths.includes(+params.get('w')) ? +params.get('w') : 10,
+  cut: 50,
+};
+
+const [w, n] = sheet.corners[0], [e, s] = sheet.corners[2], middle = [(w + e) / 2, (s + n) / 2];
+const base = {
+  center: small ? [8.58144, 47.12815] : [8.5793, 47.1288], zoom: small ? 15.6 : 16.4, minZoom: 12.6, maxZoom: 19.5, maxPitch: 72, pitch: state.d3 ? 60 : 0,
+  maxBounds: [[w - .03, s - .02], [e + .03, n + .02]], transformRequest, attributionControl: false,
+};
+const map = new maplibregl.Map({ ...base, container: 'map', style: mapStyle(sheet, state), hash: true, canvasContextAttributes: { antialias: true } });
+const photo = new maplibregl.Map({ ...base, container: 'photo', style: photoStyle(sheet, state), center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() });
+map.addControl(new maplibregl.AttributionControl({ compact: true }), small ? 'top-left' : 'bottom-right');
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+if (!small) map.addControl(new maplibregl.ScaleControl({ maxWidth: 110 }), 'bottom-right');
+
+// keep both maps on the same view
+let syncing = false;
+const follow = (a, b) => a.on('move', () => {
+  if (syncing) return;
+  syncing = true;
+  b.jumpTo({ center: a.getCenter(), zoom: a.getZoom(), bearing: a.getBearing(), pitch: a.getPitch(), elevation: a.getCenterElevation?.() });
+  syncing = false;
+});
+follow(map, photo);
+follow(photo, map);
+
+// map symbols are drawn once in code, so they stay sharp and share the palette of the style
+for (const k of Object.keys(ICONS)) map.addImage(k, drawIcon(k, ICONS[k].px * 2), { pixelRatio: ICONS[k].ratio ?? 2 });
+
+// ---- controls -----------------------------------------------------------------------------------
+const press = (id, v) => document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+function setCut(v) {
+  state.cut = Math.min(98, Math.max(2, v));
+  document.body.style.setProperty('--cut', { photo: '100%', map: '0%', swipe: `${state.cut}%` }[state.show]);
+  $('divider').setAttribute('aria-valuenow', Math.round(state.cut));
+}
+function sync() {
+  press('show', state.show);
+  press('dim', state.d3 ? '3d' : '2d');
+  $('zone').checked = state.zone;
+  document.body.classList.toggle('only', state.show !== 'swipe');
+  setCut(state.cut);
+  const q = new URLSearchParams();
+  if (state.show !== 'swipe') q.set('show', state.show);
+  if (state.d3) q.set('view', '3d');
+  if (!state.zone) q.set('zone', '0');
+  if (state.w !== 10) q.set('w', state.w);
+  history.replaceState(null, '', `${location.pathname}${q.size ? '?' + q : ''}${location.hash}`);
+}
+async function apply3d() {
+  const on = state.d3, vis = (id, v) => map.setLayoutProperty(id, 'visibility', v ? 'visible' : 'none');
+  for (const m of [map, photo]) m.setTerrain(on ? { source: 'terrain', exaggeration: 1 } : null);
+  for (const id of ['trees', 'building-shadow', 'building']) vis(id, !on);
+  for (const id of ['tree-ground', 'building-3d']) vis(id, on);
+  if (!on) { if (map.getLayer('trees-3d')) map.removeLayer('trees-3d'); return; }
+  const layer = await treeLayer(map, middle);
+  if (state.d3 && !map.getLayer('trees-3d')) map.addLayer(layer, 'label-field');
+}
+const ready = Promise.all([map, photo].map((m) => new Promise((ok) => m.once('load', ok))));
+ready.then(() => {
+  if (state.d3) apply3d();
+  // on a phone the sources start folded, so they do not cover the map
+  if (small) document.querySelectorAll('.maplibregl-ctrl-attrib').forEach((e) => { e.classList.remove('maplibregl-compact-show'); e.removeAttribute('open'); });
+});
+async function set3d(on) {
+  if (on === state.d3) return;
+  state.d3 = on;
+  sync();
+  await ready;
+  apply3d();
+}
+// tilting the map by hand (right-drag, two fingers, Shift + arrows) turns on 3D, laying it flat again turns it off
+for (const m of [map, photo]) {
+  let byHand = false;
+  m.on('pitchstart', (ev) => { byHand = !!ev.originalEvent; });
+  m.on('pitch', () => { if (byHand && !state.d3 && m.getPitch() > 8) set3d(true); });
+  // the end of the whole movement, because a tilt that stops at flat does not always report its own end
+  m.on('moveend', () => { if (byHand && state.d3 && m.getPitch() < 3) set3d(false); byHand = false; });
+}
+$('show').onclick = (ev) => { const v = ev.target.dataset.v; if (v) { state.show = v; sync(); } };
+$('dim').onclick = (ev) => {
+  const v = ev.target.dataset.v; if (!v) return;
+  set3d(v === '3d');
+  map.easeTo({ pitch: v === '3d' ? 60 : 0, bearing: v === '3d' ? map.getBearing() || -24 : 0, duration: 900 });
+};
+
+// ---- field check: how much of a field can be fertilised --------------------------------------------
+const WS = stats.widths;
+const EXAMPLE = [[8.581817, 47.128725], [8.582204, 47.128712], [8.582472, 47.128862], [8.58291, 47.128737], [8.582961, 47.127776], [8.580866, 47.12747], [8.580056, 47.127441], [8.579928, 47.128617], [8.580719, 47.128693], [8.581363, 47.128809]]; // a made-up field, not a real farm
+const gridReady = loadGrid('data/field.png');
+let field = { ring: EXAMPLE, own: false, hide: params.get('field') === '0' }, drawing = null, hover = null, last = null;
+const fc = (features) => ({ type: 'FeatureCollection', features });
+const polygon = (ring, properties = {}) => ({ type: 'Feature', properties, geometry: { type: 'Polygon', coordinates: [[...ring, ring[0]]] } });
+const ha = (v) => `${v < 1 ? v.toFixed(2) : v.toFixed(1)} ha`;
+const r2 = (v) => Math.round(v * 100) / 100;
+const bbox = (ring) => [Math.min(...ring.map((p) => p[0])), Math.min(...ring.map((p) => p[1])), Math.max(...ring.map((p) => p[0])), Math.max(...ring.map((p) => p[1]))];
+const table = (m) => {
+  const share = m.inside ? Math.round(m.ok / m.inside * 100) : 0;
+  return `<div class="bar" role="img" aria-label="${share}% can be fertilised"><i class="ok" style="flex:${m.ok}"></i><i class="st" style="flex:${m.strip}"></i><i class="ot" style="flex:${m.other}"></i></div>
+    <dl><div><dt>${field.own ? 'Your field' : 'Example field'}</dt><dd>${ha(m.field)}</dd></div>
+    <div class="big"><dt><i class="sw ok"></i>Can be fertilised</dt><dd>${ha(m.ok)} · ${share}%</dd></div>
+    <div><dt><i class="sw st"></i>In the ${m.width} m strip</dt><dd>${ha(m.strip)}</dd></div>
+    <div><dt><i class="sw ot"></i>Not grassland</dt><dd>${ha(m.other)}</dd></div></dl>`
+    + (m.inside < m.field * .98 ? `<p class="note">Only the ${ha(m.inside)} inside the map sheet are counted.</p>` : '');
+};
+async function check() {
+  $('wout').textContent = `${state.w} m`;
+  $('width').value = WS.indexOf(state.w);
+  $('width').setAttribute('aria-valuetext', `${state.w} m`);
+  await ready;
+  map.getSource('field').setData(fc(field.hide ? [] : [polygon(field.ring)]));
+  last = measure(await gridReady, field.ring, state.w);
+  $('result').innerHTML = table(last);
+}
+$('width').oninput = async () => {
+  state.w = WS[+$('width').value];
+  sync();
+  check();
+  await ready;
+  map.getSource('zones').setData(new URL(`data/zones-${state.w}.geojson`, location.href).href);
+};
+$('zone').onchange = async (ev) => {
+  state.zone = ev.target.checked;
+  sync();
+  await ready;
+  for (const id of ['zone', 'zone-line']) map.setLayoutProperty(id, 'visibility', state.zone ? 'visible' : 'none');
+};
+
+// drawing: click the corners, click the first corner (or double-click) to finish
+const drawn = () => map.getSource('draw')?.setData(fc(drawing ? [
+  ...drawing.map((p) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: p } })),
+  ...(drawing.length && (drawing.length > 1 || hover) ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [...drawing, ...(hover ? [hover] : [])] } }] : []),
+] : []));
+function drawMode(on) {
+  $('draw').textContent = on ? 'Finish' : 'Draw your field';
+  $('pdf').disabled = $('gj').disabled = on;
+  $('note').textContent = on
+    ? 'Click the corners of your field on the map. Click the first corner again to finish. Backspace takes back a corner, Esc cancels.'
+    : `${field.own ? 'Your field.' : 'A made-up example field.'} The Swiss legal minimum is 3 m. For planning only, not a legal survey.`;
+  map.getCanvas().style.cursor = on ? 'crosshair' : '';
+  if (on) map.doubleClickZoom.disable(); else map.doubleClickZoom.enable();
+}
+function startDraw() {
+  drawing = []; hover = null;
+  if (state.show !== 'map') { state.show = 'map'; sync(); }
+  if (state.d3) { set3d(false); map.easeTo({ pitch: 0, bearing: 0, duration: 600 }); }
+  drawMode(true); drawn();
+}
+function endDraw(keep) {
+  if (keep && drawing.length >= 3) field = { ring: drawing.slice(), own: true };
+  drawing = null; hover = null;
+  drawn(); drawMode(false); check();
+}
+$('draw').onclick = () => (drawing ? endDraw(true) : startDraw());
+map.on('click', (ev) => {
+  if (!drawing) return;
+  const near = (q, px) => { const a = map.project(q); return Math.hypot(a.x - ev.point.x, a.y - ev.point.y) < px; };
+  if (drawing.length >= 3 && near(drawing[0], 14)) return endDraw(true);
+  if (drawing.length && near(drawing.at(-1), 6)) return;
+  drawing.push([ev.lngLat.lng, ev.lngLat.lat]);
+  drawn();
+});
+map.on('dblclick', () => { if (drawing) endDraw(true); });
+map.on('mousemove', (ev) => { if (drawing) { hover = [ev.lngLat.lng, ev.lngLat.lat]; drawn(); } });
+addEventListener('keydown', (ev) => {
+  if (!drawing) return;
+  if (ev.key === 'Escape') { drawing = []; endDraw(false); }
+  if (ev.key === 'Backspace') { ev.preventDefault(); drawing.pop(); drawn(); }
+});
+
+// downloads: the field with its numbers as GeoJSON, and an A4 map through the browser's print to PDF
+function download(name, blob) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$('gj').onclick = async () => {
+  const m = last, [w0, s0, e0, n0] = bbox(field.ring);
+  const zones = await (await fetch(`data/zones-${m.width}.geojson`)).json();
+  const touches = (f) => { const [a, b, c, d] = bbox(f.geometry.coordinates[0]); return a <= e0 && c >= w0 && b <= n0 && d >= s0; };
+  const out = fc([
+    polygon(field.ring, { part: 'field', strip_width_m: m.width, field_ha: r2(m.field), fertilise_ha: r2(m.ok), strip_ha: r2(m.strip), not_grassland_ha: r2(m.other), note: 'For planning only, not a legal survey. Data: swisstopo. Areas on a 1 m grid.' }),
+    ...zones.features.filter(touches).map((f) => ({ ...f, properties: { part: 'strip near the field', along: f.properties.k, strip_width_m: m.width } })),
+  ]);
+  download(`field-check-${m.width}m.geojson`, new Blob([JSON.stringify(out)], { type: 'application/geo+json' }));
+};
+$('pdf').onclick = async () => {
+  await ready;
+  if (state.d3) await set3d(false);
+  state.show = 'map';
+  if (!state.zone) { state.zone = true; for (const id of ['zone', 'zone-line']) map.setLayoutProperty(id, 'visibility', 'visible'); }
+  sync();
+  const [w0, s0, e0, n0] = bbox(field.ring), lat = (s0 + n0) / 2;
+  const portrait = (n0 - s0) * 110574 > (e0 - w0) * 111320 * Math.cos(lat * Math.PI / 180);
+  const MW = portrait ? 190 : 277, ASPECT = MW / (portrait ? 180 : 128);
+  $('print').classList.toggle('portrait', portrait);
+  $('pagesize').textContent = `@page { size:A4 ${portrait ? 'portrait' : 'landscape'}; margin:10mm; }`;
+  const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight, cw = Math.min(W, H * ASPECT), ch = cw / ASPECT;
+  const px = (W - cw) / 2 + 30, py = (H - ch) / 2 + 30;
+  map.fitBounds([[w0, s0], [e0, n0]], { padding: { top: py, bottom: py, left: px, right: px }, pitch: 0, bearing: 0, maxZoom: 18.5, animate: false });
+  await new Promise((ok) => { map.once('idle', ok); map.triggerRepaint(); });
+  const url = await new Promise((ok) => {
+    map.once('render', () => {
+      const src = map.getCanvas(), k = src.width / W, c = document.createElement('canvas');
+      c.width = Math.round(cw * k); c.height = Math.round(ch * k);
+      c.getContext('2d').drawImage(src, (W - cw) / 2 * k, (H - ch) / 2 * k, cw * k, ch * k, 0, 0, c.width, c.height);
+      ok(c.toDataURL('image/jpeg', .92));
+    });
+    map.triggerRepaint();
+  });
+  const m = last, mpp = 40075016.686 * Math.cos(map.getCenter().lat * Math.PI / 180) / (512 * 2 ** map.getZoom());
+  const len = [20, 50, 100, 200, 500, 1000].filter((v) => v / mpp <= cw * .3).pop() ?? 20;
+  $('p-img').src = url;
+  await $('p-img').decode();
+  $('p-bar').style.width = `${len / mpp / cw * MW}mm`;
+  $('p-len').textContent = `${len} m`;
+  $('p-title').textContent = `${ha(m.ok)} of this ${ha(m.field)} field can be fertilised`;
+  $('p-nums').innerHTML = table(m);
+  $('p-width').textContent = m.width;
+  $('p-date').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  print();
+};
+
+const div = $('divider');
+div.onpointerdown = (ev) => { div.setPointerCapture(ev.pointerId); div.onpointermove = (m) => { const r = $('stage').getBoundingClientRect(); setCut((m.clientX - r.left) / r.width * 100); }; };
+div.onpointerup = div.onpointercancel = () => { div.onpointermove = null; };
+div.onkeydown = (ev) => { const d = { ArrowLeft: -3, ArrowRight: 3 }[ev.key]; if (d) { ev.preventDefault(); setCut(state.cut + d); } };
+
+const nf = new Intl.NumberFormat('en');
+for (const [k, label, count] of [['broadleaf', 'broadleaf', stats.trees - stats.conifers - stats.orchard_trees], ['conifer', 'conifer', stats.conifers], ['fruit', 'orchard', stats.orchard_trees]]) {
+  const d = document.createElement('div'), c = document.createElement('canvas'), b = document.createElement('b');
+  c.width = c.height = 80;
+  c.getContext('2d').putImageData(drawIcon(k, 80), 0, 0);
+  b.textContent = nf.format(count);
+  d.append(c, b, label);
+  $('key').append(d);
+}
+for (const [name, v] of [
+  ['Orchards', { center: [8.5806, 47.1277], zoom: 17.5, pitch: 0, bearing: 0 }],
+  ['Along the stream', { center: [8.5735, 47.1292], zoom: 17, pitch: 64, bearing: 40 }],
+  ['Forest edge', { center: [8.5600, 47.1262], zoom: 16.6, pitch: 66, bearing: -75 }],
+  ['Village', { center: [8.5775, 47.1352], zoom: 16.3, pitch: 58, bearing: 20 }],
+  ['Whole sheet', { center: middle, zoom: small ? 12.9 : 14.4, pitch: 0, bearing: 0 }],
+]) {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.onclick = () => { set3d(v.pitch > 0); map.flyTo({ ...v, duration: 2400 }); };
+  $('spots').append(b);
+}
+map.on('click', ['trees', 'tree-ground'], (ev) => {
+  if (drawing) return;
+  const f = ev.features[0], p = f.properties, d = document.createElement('div'), b = document.createElement('b');
+  b.textContent = `${p.h} m tall`;
+  d.append(b, `${['Broadleaf tree', 'Conifer', 'Orchard tree'][p.k]}, crown about ${Math.round(p.r * 2)} m wide`);
+  new maplibregl.Popup({ offset: 8 }).setLngLat(f.geometry.coordinates).setDOMContent(d).addTo(map);
+});
+sync();
+drawMode(false);
+check();
+</script>
+</body>
+</html>

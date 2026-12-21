@@ -7,13 +7,18 @@
 <meta name="description" content="Cartography and GIS portfolio of Stefan Nikolić, geodesy & geoinformatics engineer from Novi Sad, Serbia. Basemap styles, print and interactive 3D maps.">
 <link rel="icon" href="data:,">
 <meta property="og:title" content="Stefan Nikolić · Cartography & GIS portfolio">
-<meta property="og:description" content="A complete basemap style for Novi Sad, and the Danube River basin as a print poster and 3D web map.">
+<meta property="og:description" content="A Swiss valley drawn from LiDAR, a complete basemap style for Novi Sad, and the Danube River basin as a print poster and 3D web map.">
 <meta property="og:image" content="img/danube_basin_poster_2400.jpg">
 <style>
   :root { --paper:#f3f0e8; --card:#fbfaf6; --ink:#2d3740; --muted:#6b6a62; --line:#dcd6c8; --river:#3a6d96; --accent:#b2412f; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 system-ui, -apple-system, "Segoe UI", Lato, sans-serif; }
+  /* an old-chart world map in the side margins only; it fades out before the content and is hidden on narrower screens */
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url(img/world-bg.svg) center / cover no-repeat; opacity:.55;
+    -webkit-mask-image:linear-gradient(90deg, #000 0, #000 calc(50% - 640px), transparent calc(50% - 560px), transparent calc(50% + 560px), #000 calc(50% + 640px), #000 100%);
+    mask-image:linear-gradient(90deg, #000 0, #000 calc(50% - 640px), transparent calc(50% - 560px), transparent calc(50% + 560px), #000 calc(50% + 640px), #000 100%); }
+  @media (max-width:1360px), print { body::before { display:none; } }
   a { color:var(--river); }
   .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
   header.top { padding:56px 0 36px; border-bottom:1px solid var(--line); }
@@ -50,7 +55,8 @@
   .cols { display:grid; grid-template-columns:1.25fr 1fr; gap:40px; margin-top:34px; }
   h3 { font-size:13px; letter-spacing:.22em; text-transform:uppercase; margin:26px 0 8px; color:var(--ink); }
   .cols p, .cols li { color:#3d4449; font-size:15.5px; }
-  .cols ul { padding-left:18px; margin:6px 0; }
+  .cols ul, .cols ol { padding-left:20px; margin:6px 0; }
+  .cols ol li { margin-bottom:6px; }
   .facts { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px 22px 18px; align-self:start; }
   .facts dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:14px; }
   .facts dt { color:var(--muted); }
@@ -72,13 +78,97 @@
     <div class="links">
       <a href="https://www.linkedin.com/in/stefan-nikolic-gis" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/SteveDFQ" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:st3ven353@gmail.com">st3ven353@gmail.com</a>
     </div>
-    <nav class="toc"><a href="#novisad">Novi Sad basemap style</a><a href="#danube">Danube River Basin</a></nav>
+    <nav class="toc"><a href="#aegerital">Ägerital: photo to map</a><a href="#novisad">Novi Sad basemap style</a><a href="#danube">Danube River Basin</a></nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="project" id="novisad">
+  <section class="project" id="aegerital">
+    <div class="ph">
+      <div>
+        <div class="kicker">Project 03 · December 2026</div>
+        <h2>Ägerital: from photo to map</h2>
+      </div>
+    </div>
+    <div class="tags"><span>LiDAR</span><span>Feature detection</span><span>GL style specification</span><span>Symbolic 3D</span><span>Relief shading</span><span>Symbol design</span><span>Print layout</span><span>swisstopo open data</span></div>
+
+    <figure class="hero">
+      <a href="aegerital/"><img src="img/ae_compare.jpg" alt="Aerial photo on the left and the drawn map of the same valley on the right, with a line to drag between them" loading="eager"></a>
+      <figcaption>Drag the line and the photo becomes a map. Then check how much of a field can be fertilised. Four square kilometres of the Ägeri valley, Switzerland.</figcaption>
+    </figure>
+    <div class="cta">
+      <a class="btn primary" href="aegerital/">Open the map →</a>
+      <a class="btn" href="aegerital/?view=3d&amp;show=map#16.35/47.1262/8.5690/-52/67">See it in 3D</a>
+      <a class="btn" href="aegerital/style.js" target="_blank">Style source</a>
+    </div>
+
+    <figure class="hero" style="margin-top:26px">
+      <a href="aegerital/"><img src="img/ae_tool.jpg" alt="The map with a field drawn next to a stream, the hatched strip along it and a panel with a width slider and the hectares that can be fertilised" loading="lazy"></a>
+      <figcaption>What it is for: draw a field, set the strip along streams, hedges and woods from 3 to 50 m, and see how many hectares can be fertilised.</figcaption>
+    </figure>
+
+    <figure class="hero" style="margin-top:26px">
+      <a href="aegerital/?view=3d&amp;show=map#16.35/47.1262/8.5690/-52/67"><img src="img/ae_3d.jpg" alt="3D view of pastures, farms, orchards and forest, with every tree as a small model" loading="lazy"></a>
+      <figcaption>7,066 trees, each standing where the LiDAR found it, at its own height and crown width.</figcaption>
+    </figure>
+    <div class="grid2">
+      <figure class="card"><a href="aegerital/?show=map#17.8/47.1277/8.5806"><img src="img/ae_close.jpg" alt="Close view of an orchard with tree symbols, farm buildings and a stream" loading="lazy"></a>
+        <figcaption>Close up: orchard, broadleaf and conifer have their own symbols, all lit from the north-west like the relief.</figcaption></figure>
+      <figure class="card"><a href="aegerital/?show=map#14.4/47.1308/8.5722"><img src="img/ae_sheet.jpg" alt="The whole map sheet with village, pastures and woods" loading="lazy"></a>
+        <figcaption>Far out: the same symbols shrink into texture, and relief and names take over.</figcaption></figure>
+      <figure class="card"><a href="aegerital/?view=3d&amp;show=map#17.1/47.1258/8.5607/-75/64"><img src="img/ae_forest.jpg" alt="Forest edge in 3D with conifers and broadleaf trees" loading="lazy"></a>
+        <figcaption>The forest edge in 3D. Conifers and broadleaf trees are told apart by their colour in the spring photo.</figcaption></figure>
+      <figure class="card"><a href="aegerital/"><img src="img/ae_print.jpg" alt="An A4 field check sheet with the map, the strip, a scale bar, a legend and the areas" loading="lazy"></a>
+        <figcaption>The PDF it makes: an A4 sheet with the field, the strip, scale, legend and areas. The same field also downloads as GeoJSON.</figcaption></figure>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>What it is for</h3>
+        <p>Farmers can't spread fertiliser right next to streams, hedges and woods, so it doesn't wash into the water. Swiss law asks for at least 3 m, and plenty of farms keep a wider strip. This map shows that strip on the ground and tells you how much of a field is left to fertilise. It's a planning aid, not a legal survey.</p>
+        <h3>How to use it</h3>
+        <ol>
+          <li>Drag the white line to compare the aerial photo with the map.</li>
+          <li>Move the slider to set the strip anywhere from 3 to 50 m. The hatched area and the numbers follow.</li>
+          <li>Click <em>Draw your field</em>, click the corners of a field, then click the first corner again to close it.</li>
+          <li>Save the result as an A4 PDF map, or as GeoJSON to open in QGIS.</li>
+        </ol>
+        <p>Tilt the map with a right-drag (or two fingers on a phone) and it switches to 3D.</p>
+        <h3>How it works</h3>
+        <ol>
+          <li><strong>Heights.</strong> Take the LiDAR surface, subtract the bare ground, and what's left is the height of everything standing on it.</li>
+          <li><strong>Trees.</strong> Simple rules on height, size, shape and colour sort that into single trees, hedges and woods. The colour in the photo tells conifers from broadleaf trees. There's no trained model, so every decision can be traced back.</li>
+          <li><strong>Checks.</strong> The detection finds 81% of the 2,243 single trees on the official Swiss map, within 4 m. I also went through 100 points by hand in QGIS: in a random sample, 84 of 86 were real trees, and I fixed the doubtful ones.</li>
+          <li><strong>The strip.</strong> Streams, hedges and woods are buffered at seven widths. For a field you draw, the page counts the grassland inside and outside the strip on a 1 m grid. Across the whole sheet, a 10 m strip takes 19.6 of 214 ha of grassland.</li>
+          <li><strong>The look.</strong> Tree symbols are sized in metres, so a crown covers the same ground at every zoom. The colours come from the valley itself, the relief is lit from the north-west, and outside the sheet MapTiler Planet carries the map on in quieter tones.</li>
+        </ol>
+        <h3>How it was made</h3>
+        <p>The tree detection builds on a pasture survey pipeline a friend made. I brought it to Swiss open data and built the map and the field check on top of it, with AI assistance. I checked 100 points by hand in QGIS and shaped how the tool works, with feedback from my friend. Mistakes found and fixed along the way: roofs counted as trees, bare spring trees passing for conifers, and trees on a stream bank drawn as an orchard.</p>
+      </div>
+      <aside class="facts">
+        <h3>Facts</h3>
+        <dl>
+          <dt>Area</dt><dd>2 × 2 km, 719 to 964 m above sea level</dd>
+          <dt>Trees</dt><dd>7,066, of which 1,673 conifers</dd>
+          <dt>Orchards</dt><dd>11</dd>
+          <dt>Field check</dt><dd>Strip of 3 to 50 m, areas on a 1 m grid, A4 PDF and GeoJSON</dd>
+          <dt>Tools</dt><dd>Python (SciPy, scikit-image, Shapely), GDAL, QGIS, MapLibre GL JS 6, three.js</dd>
+        </dl>
+        <h3>Data</h3>
+        <dl>
+          <dt>Photo</dt><dd>SWISSIMAGE 10 cm, 2025</dd>
+          <dt>Heights</dt><dd>swissSURFACE3D 2024 and swissALTI3D 2026, 0.5 m</dd>
+          <dt>Base layers</dt><dd>Buildings, roads, streams: swisstopo base map</dd>
+          <dt>Around it</dt><dd>MapTiler Planet v4 and terrain-RGB v2</dd>
+          <dt>Source</dt><dd>© swisstopo, © MapTiler, © OpenStreetMap contributors</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="project" id="novisad" style="border-top:1px solid var(--line);margin-top:40px">
     <div class="ph">
       <div>
         <div class="kicker">Project 02 · December 2026</div>
@@ -243,6 +333,7 @@
 
 <footer>
   <div class="wrap">
+    <p style="margin:0 0 14px;font-size:15px;color:var(--ink)">Get in touch: <a href="mailto:st3ven353@gmail.com">st3ven353@gmail.com</a> · <a href="https://www.linkedin.com/in/stefan-nikolic-gis" target="_blank" rel="noopener">LinkedIn</a></p>
     © 2026 Stefan Nikolić. Copernicus DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA.
     HydroSHEDS (Lehner &amp; Grill 2013; Linke et al. 2019). Natural Earth. © OpenStreetMap contributors. © MapTiler.
   </div>
