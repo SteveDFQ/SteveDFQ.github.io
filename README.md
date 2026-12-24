@@ -9,8 +9,8 @@ Live site: https://stevedfq.github.io/
 
 ## Source code
 - Ägerital: [aegerital-source](https://github.com/SteveDFQ/aegerital-source)
-- Novi Sad style: [novi-sad-map-style](https://github.com/SteveDFQ/novi-sad-map-style)
-- Danube processing and layout, Novi Sad generator scripts: [danube-basin-map](https://github.com/SteveDFQ/danube-basin-map)
+- Novi Sad style, icons and bridge: [novi-sad-map-style](https://github.com/SteveDFQ/novi-sad-map-style)
+- Danube processing and layout: [danube-basin-map](https://github.com/SteveDFQ/danube-basin-map)
 
 Data: swisstopo (SWISSIMAGE, swissSURFACE3D, swissALTI3D, base map), Copernicus DEM GLO-90/GLO-30 (© DLR e.V., © Airbus DS, provided under COPERNICUS by the EU and ESA), HydroSHEDS (HydroBASINS, HydroRIVERS),
 Natural Earth, © OpenStreetMap contributors, © MapTiler.
